@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="docTitle">Tomás Vanderhoeven | Postproducción de audio</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Tomás Vanderhoeven, técnico en sonido. Postproducción de audio para publicidad, podcast y branded content: sound design, foley, edición de diálogos, mezcla y mastering a estándar LUFS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  /* palette taken from reframehk.com: ink #0F0F0E, ink-2 #1B1A18, ink-soft #4B4943,
+     paper #EBE8E1, paper-soft #C9C6BE, muted #8A877F, signal #FF4F1A */
+  --black:#0F0F0E; --tile:#1B1A18; --tile-2:#1B1A18; --tile-3:#4B4943;
+  --paper:#EBE8E1; --paper-7:#C9C6BE; --paper-2:rgba(235,232,225,.12);
+  --mute:#8A877F; --dim:#4B4943; --orange:#FF4F1A;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --sans:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+/* light page (#EBE8E1); the menu bar, the waveform strips, the hero video and the cards stay dark */
+:root{--page:#DCD8CF;--ink:#0F0F0E;--ink-7:#0F0F0E;--ink-2:rgba(15,15,14,.14)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.top,.grid,.stage,.panel,.fmedia,.about .tile,.win{color:var(--paper)}
+.grid{background:var(--black)}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.disp{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1}.num{font-family:var(--display);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sm{font-size:13px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:3px;font:500 14px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn.on{background:var(--orange);color:#0F0F0E}
+.btn.on:hover{background:#FF6A3D}
+.btn.ghost{background:var(--tile-2);color:var(--paper)}
+.btn.ghost:hover{background:var(--tile-3)}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:#0F0F0E;will-change:translate}
+/* the menu slides away with the scroll going down and comes back going up; content pinned under it follows */
+.hdr-snap .top{transition:translate .7s var(--ease-out),opacity .7s var(--ease-out)}
+.hdr-snap .s2 .pin{transition:top .7s var(--ease-out)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px var(--display);letter-spacing:-.03em}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:8px 0 0 -2px var(--paper)}
+.top .wrap{position:relative}
+.links{display:flex;gap:26px;position:absolute;left:50%;transform:translateX(-50%)}
+.links a{font:500 14px var(--sans);color:var(--paper-7);text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--paper)}
+.right{display:flex;align-items:center;gap:10px}
+.lang-btn{height:32px;min-width:44px;padding:0 10px;border:1px solid rgba(235,232,225,.22);border-radius:4px;background:transparent;color:var(--paper);font:600 12px/1 var(--sans);letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lang-btn:hover{background:var(--paper);color:#0F0F0E;border-color:var(--paper)}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;border-radius:3px;display:grid;place-items:center;cursor:pointer;color:var(--paper-7)}
+.icon-btn:hover{background:var(--tile)}
+.icon-btn[aria-pressed="true"]{color:var(--orange)}
+
+/* hero */
+.hero{padding:72px 0 0}
+.kick{display:flex;align-items:center;gap:10px;font:500 13px var(--sans);color:var(--paper-7)}
+.kick::before{content:"";width:7px;height:7px;background:var(--orange)}
+.hero{padding-top:0}
+/* section 1 (video + waveform strip) fills the whole screen under the menu */
+.hero{height:max(520px,calc(100vh - 64px));height:max(520px,calc(100svh - 64px));display:flex;flex-direction:column}
+.hero .grid{flex:none}
+.stage{flex:1;min-height:0;position:relative;display:grid;place-items:center start;text-align:left;overflow:hidden;background:#0F0F0E}
+.stage .fallback{position:absolute;inset:0;display:grid;place-items:center;background:
+  repeating-linear-gradient(90deg,rgba(235,232,225,.06) 0 1px,transparent 1px 80px)}
+.stage .fallback svg{width:100%;height:56%;opacity:.55}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.stage.has-video video{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,rgba(0,0,0,.15));pointer-events:none;transition:opacity 1s ease}
+.stage .copy{position:relative;z-index:1;padding:64px 24px 64px max(32px,calc((100vw - 1280px)/2 + 32px));display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:clamp(44px,7.4vw,112px);margin-top:24px}
+/* title colour follows the video behind it (set from JS, always a palette colour) */
+.stage .copy .kick,.stage h1 span{color:var(--tc,var(--paper));transition:color .8s var(--ease-out),text-shadow .8s var(--ease-out);
+  text-shadow:0 2px 30px var(--tsh,rgba(15,15,14,.5))}
+.stage .tag-l{position:absolute;left:24px;bottom:20px;z-index:1;color:var(--paper-7)}
+.vctrl{position:absolute;right:16px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:var(--paper)}
+.stage:not(.has-video) .vctrl{display:none}
+.hero h1 span{display:block}
+/* third line ("Mezcla y mastering.") a bit smaller than the rest */
+.hero h1 span[data-i18n="h1c"]{font-size:.86em;margin-top:.06em}
+.grid{position:relative;height:88px;border-top:1px solid var(--paper-2);border-bottom:1px solid var(--paper-2);overflow:hidden}
+.grid .beats{position:absolute;inset:0 -256px 0 0;
+  background:repeating-linear-gradient(90deg,var(--paper-2) 0 1px,transparent 1px 64px),
+             repeating-linear-gradient(90deg,rgba(235,232,225,.42) 0 1px,transparent 1px 256px);
+  animation:beat 4s linear infinite}
+@keyframes beat{to{transform:translateX(-256px)}}
+.grid .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-2)}
+.grid .hwave{position:absolute;left:0;right:0;top:50%;height:52px;transform:translateY(-50%);width:100%}
+.read{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:10px;background:var(--black);padding:6px 10px}
+.read.l{left:22px}.read.r{right:22px}
+.read .num{font-size:22px;line-height:1}
+.read .o{color:var(--orange)}
+/* sections */
+.sec{padding:120px 0 0}
+.sh{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-bottom:48px}
+.sh .idx{display:flex;flex-direction:column;gap:4px;font:500 13px var(--sans);color:var(--paper-7)}
+.sh .idx b{font:300 13px var(--display);color:var(--orange)}
+.sh h2{font-size:clamp(40px,5.4vw,68px)}
+.sh p{max-width:58ch;margin-top:22px;color:var(--paper-7);font-size:18px}
+
+/* window chrome */
+.win{background:var(--tile);border-radius:8px;border:1px solid rgba(235,232,225,.12);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(235,232,225,.12)}
+.lights{display:flex;gap:6px}.lights i{width:10px;height:10px;border-radius:50%;background:var(--tile-3)}
+.seg{display:flex;gap:2px;background:var(--black);padding:3px;border-radius:4px}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:3px;background:transparent;color:var(--mute);font:500 13px var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tile-3);color:var(--paper)}
+.rec{display:flex;align-items:center;gap:8px;font-size:13px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+/* reel */
+.reel .screen{position:relative;aspect-ratio:16/9;background:#0F0F0E;display:grid;place-items:center}
+.reel .screen svg{position:absolute;left:4%;width:92%;top:20%;height:60%}
+.play{width:72px;height:72px;border-radius:50%;border:0;background:var(--orange);display:grid;place-items:center;cursor:pointer;position:relative}
+.play:hover{background:#FF6A3D}
+
+/* ---- motion, modelled on Questrade: ease-out-expo with a little overshoot on hover ---- */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-over:cubic-bezier(.16,1.27,.3,1);--ease-quart:cubic-bezier(.25,1,.5,1)}
+html.lenis{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.btn,.play,.icon-btn{transition:scale .55s var(--ease-over),background-color .2s var(--ease-quart),color .2s var(--ease-quart),border-color .2s var(--ease-quart)}
+.btn:hover,.play:hover{scale:1.06}
+.btn:active,.play:active,.icon-btn:active{scale:.96;transition-duration:.15s}
+.icon-btn svg{transition:translate .45s var(--ease-over)}
+/* reveal on scroll: rise and fade in once */
+.rv{opacity:0;translate:0 32px;transition:opacity .8s var(--ease-quart),translate 1s var(--ease-out);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;translate:0 0}
+
+/* samples: shared */
+.tag{display:inline-block;padding:3px 8px;border-radius:3px;background:var(--tile-3);font-size:12px;color:var(--paper-7)}
+/* project showcase: big media panel + list (active item opens, rotates on its own) */
+.feature{display:grid;grid-template-columns:calc((100% - 20px) * 1.4 / 2.4) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.fmedia{position:relative;aspect-ratio:9/16;width:min(100%,calc(78svh * 9 / 16));margin-inline:auto;border-radius:8px;overflow:hidden;background:var(--tile);border:1px solid rgba(235,232,225,.12)}
+.fm{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .3s ease-out,visibility 0s .3s}
+.fm.on{opacity:1;visibility:visible;z-index:1;transition:opacity .3s ease-out,visibility 0s}
+.fm .media{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(90deg,rgba(235,232,225,.05) 0 1px,transparent 1px 48px)}
+.fm .media svg{width:84%;height:46%}
+.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+/* vertical shorts: whole frame visible, poster shown before playing */
+.fm.vert{background:#0F0F0E}
+.fm.vert video{object-fit:contain;opacity:1}
+.fm .ytthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* project player: the video glides to the centre over a blurred page */
+.lb{position:fixed;inset:0;z-index:200;visibility:hidden}
+.lb.shown{visibility:visible}
+.lb-bg{position:absolute;inset:0;background:rgba(15,15,14,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transition:opacity .6s var(--ease-out)}
+.lb.open .lb-bg{opacity:1}
+.lb-box{position:fixed;transform-origin:0 0;border-radius:24px;overflow:hidden;background:#0F0F0E;will-change:transform}
+.lb-box video,.lb-box img,.lb-box iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;opacity:1}
+.lb-x{position:fixed;top:20px;right:20px;width:44px;height:44px;border:0;border-radius:6px;display:grid;place-items:center;background:#0F0F0E;color:var(--paper);cursor:pointer;opacity:0;transition:opacity .4s}
+.lb.open .lb-x{opacity:1}
+.lb-x:hover{background:var(--orange);color:#0F0F0E}
+html.lb-lock{overflow:hidden}
+.fm.lb-out .play,.fm.lb-out .meta,.fm.lb-out .ytthumb{opacity:0}
+.fm .ytframe{position:absolute;z-index:3;top:0;bottom:0;left:50%;translate:-50% 0;height:100%;aspect-ratio:9/16;max-width:100%;border:0}
+.fm.playing:has(.ytframe) .play,.fm.playing:has(.ytframe) .meta{display:none}
+.fm.playing video{opacity:1}
+.fm::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 30%);pointer-events:none}
+.fm .meta{position:absolute;top:16px;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.fm .play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%)}
+.fm.playing .play{opacity:0}
+.fm.playing:hover .play,.fm.playing .play:focus-visible{opacity:1}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fi{position:relative;padding-left:32px}
+/* every project keeps its 5px grey square; when it opens, a 1px line comes out from under the square
+   and grows down the project (transparent track, black fill that follows the progress); closing pulls it back in */
+.fi::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;background:#0F0F0E}
+.fi .bar{position:absolute;left:3px;top:29px;width:2px;height:0;padding:0;border:0;display:block;background:transparent;overflow:hidden;
+  transition:height .55s var(--ease-out)}
+.fi.on .bar{height:calc(100% - 35px)}
+/* the fill grows with height (not a scale transform), so the line is drawn the same way moving or still:
+   it keeps exactly the same width all the time */
+.fi .bar::after{content:"";position:absolute;top:0;left:0;right:0;height:0;background:#0F0F0E}
+.fi.on .bar::after{animation:fill var(--dur,5s) linear forwards}
+.fi.on[data-k="b"] .bar::after{animation-name:fill2}
+.feature.paused .fi.on .bar::after{animation-play-state:paused}
+.feature.manual .fi.on .bar::after{animation:none;height:100%}
+/* driven by the mouse wheel: each step fills the bar quickly and stays */
+/* driven by the mouse wheel: the bar follows how far you have scrolled (several notches per project) */
+.feature.wheel .fi.on .bar::after,.feature.wheel.paused .fi.on .bar::after,.feature.wheel .fi.on[data-k] .bar::after{animation:none;height:calc(var(--p,0) * 100%);transition:height .3s var(--ease-out)}
+@keyframes fill{to{height:100%}}
+@keyframes fill2{to{height:100%}}
+.fh{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font:500 clamp(18px,1.6vw,22px)/1.3 var(--sans);color:var(--paper-7);transition:color .3s}
+.fh:hover,.fi.on .fh{color:var(--ink)}
+.fh{color:var(--ink-7)}
+.flist .desc,.flist .vmsg{color:var(--ink-7)}
+.flist .desc b{color:var(--ink)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-out)}
+.fi.on .fb{grid-template-rows:1fr}
+.fb>div{overflow:hidden}
+.fb .desc,.fb .fplay{opacity:0;translate:0 -12px;transition:opacity .3s ease-out,translate .3s ease-out}
+.fi.on .fb .desc,.fi.on .fb .fplay{opacity:1;translate:0 0;transition-delay:.15s}
+.fb .desc{font-size:16px;max-width:42ch;margin:2px 0 18px}
+.fb .fplay{margin-bottom:8px}
+.fb .vmsg{min-height:1.4em;margin-bottom:8px}
+
+.desc{font-size:14px;color:var(--paper-7)}
+.desc b{color:var(--paper);font-weight:500}
+.pair{margin-top:20px}
+.panel{background:var(--tile);border:1px solid rgba(235,232,225,.12);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.panel h3{font:500 17px var(--sans);margin:4px 0 0}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.embed{flex:1;margin-top:16px;min-height:120px;border:1px dashed var(--tile-3);border-radius:4px;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:12px}
+
+/* before / after player */
+.abrow{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(235,232,225,.12)}
+.ab .abrow:first-of-type{margin-top:14px}
+.abbtn{min-height:44px;border-radius:4px;border:0;background:var(--tile-3);color:var(--paper);font:500 14px var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.abbtn[aria-pressed="true"]{background:var(--orange);color:#0F0F0E}
+.abrow svg{width:100%;height:44px;display:block}
+.abrow .wv{stroke:var(--dim)}
+.abrow.on .wv{stroke:var(--orange)}
+.ab .status{margin-top:10px;min-height:1.5em;font-size:13px;color:var(--mute)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr}
+/* section labels ("01 Portfolio", "02 Sobre mí"): bigger, using the free space above each section */
+.about-idx{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;font:700 clamp(22px,2vw,28px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink-7)}
+.about-idx b{font:500 clamp(14px,1.1vw,16px)/1 var(--display);letter-spacing:0;color:var(--orange)}
+.about .tile{background:linear-gradient(90deg,rgba(27,26,24,.93) 0%,rgba(27,26,24,.86) 45%,rgba(27,26,24,.7) 100%),url(img/estudio.jpg) center var(--by,46%)/var(--bz,cover) no-repeat,var(--tile);border-radius:8px;padding:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:20px 56px;align-items:start}
+.about .tile>div{grid-column:2;grid-row:1 / span 2;align-self:center;border-left:1px solid rgba(235,232,225,.12);padding-left:40px}
+.about .tile h2{font-size:clamp(34px,4.2vw,56px)}
+.about .tile p.body{max-width:58ch;line-height:1.7}
+.about p.body{color:var(--paper-7);font-size:18px;max-width:48ch}
+.gear{display:flex;flex-wrap:wrap;gap:6px}
+.gear li{background:var(--tile-3);border-radius:3px;padding:6px 10px;font-size:13px}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.logos li{display:flex;align-items:center}
+.logos img{display:block;height:28px;width:auto;filter:brightness(0) invert(1);opacity:.72;transition:opacity .3s}
+.logos li:hover img{opacity:1}
+.logos .pt img{height:28px}.logos .rp img{height:30px}.logos .fl img{height:31px}.logos .iz img{height:38px}.logos .ua img{height:40px}
+/* EastWest is a red disc with white letters: show it as a white disc with the letters cut out */
+.logos .ew img{height:32px;filter:grayscale(1) contrast(10) invert(1)}
+
+/* contact */
+footer{margin-top:auto;background:var(--orange);color:#0F0F0E}
+/* three screen-sized sections: 1 title + video, 2 portfolio, 3 about + contact */
+.s2,.s3{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;border-top:1px solid var(--ink-2)}
+.s2 .pin>.wrap,.s3>.wrap{width:100%}
+.s2{justify-content:center;padding:64px 0}
+.s3{padding:0}
+.s3>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:56px}
+.s3>.grid{flex:none;border-top:0}
+/* audio samples: before/after + tracks */
+.s4{padding:96px 0;border-top:1px solid var(--ink-2)}
+.s4 .pair{margin:0;align-items:stretch}
+
+/* on desktop every section is exactly one screen tall (below the 64px menu) */
+@media (min-width:901px){
+  /* section 3 is a full screen tall: at the end of the page its waveform strip touches the top edge
+     (the menu bar has slid away by then) */
+  .s3{height:max(640px,100vh);height:max(640px,100svh);border-top:0}
+  /* the about box grows down to fill the space above the footer */
+  .s3>.wrap{justify-content:flex-start;padding-bottom:40px}
+  .s3 .about{flex:1;min-height:0}
+  .s3 .about .tile{align-content:center}
+  /* the portfolio is one screen tall; only on very short screens it grows rather than hide a project */
+  /* the portfolio pins to the screen while the page keeps scrolling; the extra height is the scroll
+     distance used to move through the projects (one screen-ish per project) */
+  .s2{display:block;padding:0;min-height:0;height:calc((100vh - 64px) + var(--n,3) * 120vh);height:calc((100svh - 64px) + var(--n,3) * 120svh)}
+  .s2 .pin{position:sticky;top:var(--hdr,64px);min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:32px 0;display:grid}
+  .s2 .pin>.wrap{width:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px}
+  /* the video panel grows to fill the free height; the two panels below sit at the bottom */
+  .s2 .pin{padding-bottom:32px}
+  .s2 .feature{align-items:stretch}
+  .s2 .flist{align-self:center}
+  /* the cell fills the free height; the visible 9:16 box is the figure, as tall as the cell allows */
+  .s2 .fmedia{aspect-ratio:auto;width:100%;height:100%;min-height:300px;margin:0;container-type:size;background:none;border:0;border-radius:0;overflow:visible}
+  .s2 .fm{left:50%;right:auto;translate:-50% 0;width:min(100cqw,calc(100cqh * 9 / 16));background:var(--tile);border:1px solid rgba(235,232,225,.12);border-radius:8px;overflow:hidden}
+  .s2 .fh{padding:8px 0}
+  .s2 .fb .desc{margin:2px 0 12px}
+  .s2 .about-idx{margin:0}
+  .s2 .feature{align-items:stretch}
+  .s2 .fmedia{aspect-ratio:auto;height:100%}
+  .s2 .flist{align-self:center}
+}
+footer .sm{color:#2A0D05}
+footer .kick{color:#0F0F0E}
+footer .kick::before{background:#0F0F0E}
+footer :focus-visible{outline-color:#0F0F0E}
+footer .ico{background:#0F0F0E;color:#F04C1A;box-shadow:inset 0 0 0 1.5px #0F0F0E}
+footer .ico:hover{background:var(--orange);color:#0F0F0E}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:16px;padding-bottom:16px}
+footer .who{display:flex;flex-direction:column;gap:2px;font:500 15px var(--sans)}
+footer .reach{display:flex;align-items:center;gap:40px}
+footer .reach .kick{margin:0;font-size:20px;font-weight:700}
+footer .row{display:flex;gap:8px}
+.ico svg{width:22px;height:22px}
+.ico{width:44px;height:44px;border-radius:6px;background:var(--tile);color:var(--paper);display:grid;place-items:center;transition:background .15s,color .15s}
+.ico:hover{background:var(--orange);color:#0F0F0E}
+
+/* ---- shading the Reframe way: no drop shadows at all. Depth comes from
+   1) a vignette over images: ink 85% fading out in 120px at the top and 110px at the bottom,
+      plus a radial darkening of the edges (clear to 60%, ink 55% at the rim);
+   2) floating pieces in translucent ink-2 (72–82%) with a 8–10px backdrop blur and a hairline paper border;
+   3) flat solid tiles separated by a hairline paper border (12%). ---- */
+:root{
+  --vignette:linear-gradient(rgba(15,15,14,.85),rgba(15,15,14,0) 120px),
+             linear-gradient(to top,rgba(15,15,14,.85),rgba(15,15,14,0) 110px),
+             radial-gradient(120% 90% at 50% 50%,rgba(15,15,14,0) 60%,rgba(15,15,14,.55));
+  --glass:rgba(27,26,24,.72); --glass-strong:rgba(27,26,24,.82);
+  --hair:1px solid rgba(235,232,225,.12); --hair-strong:1px solid rgba(235,232,225,.16);
+}
+/* 1) vignettes: hero video, portfolio video panel, both waveform strips (sideways: their edges fade out) */
+.stage::after{background:var(--vignette),linear-gradient(90deg,rgba(15,15,14,.55),rgba(15,15,14,0) 55%)}
+.fm::after{background:var(--vignette)}
+.grid::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(15,15,14,.85),rgba(15,15,14,0) 120px),
+             linear-gradient(270deg,rgba(15,15,14,.85),rgba(15,15,14,0) 120px)}
+.grid .read{z-index:1}
+/* 2) floating glass pieces */
+/* timecode and LUFS readouts: solid black frame (#0F0F0E) */
+.read{background:#0F0F0E;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #0F0F0E;border-radius:4px}
+.vctrl{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px}
+.fm .tag,.fm .meta .num{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px;padding:4px 10px}
+/* 3) flat tiles with a hairline edge */
+.fmedia,.panel,.about .tile{box-shadow:none;border:var(--hair)}
+
+/* ---- "dirty" film-grain texture over the whole page: fine noise drawn with an SVG filter,
+   tinted with the ink colour, that flickers subtly like film. It never blocks clicks. ---- */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06  0 0 0 0 .06  0 0 0 0 .055  0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:240px 240px;opacity:.15;mix-blend-mode:multiply}
+/* the same grain, light, so it also shows on the dark areas */
+body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92  0 0 0 0 .91  0 0 0 0 .88  0 0 0 1.2 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:240px 240px;opacity:.05;mix-blend-mode:screen}
+
+/* all titles bold: project names in the list and the panel titles too */
+.fh,.panel h3{font-weight:700}
+
+@media (max-width:900px){
+  .links{display:none}
+  .about,.sh,.pair,.feature{grid-template-columns:1fr}
+  /* mobile: the open project's bar is simply full orange (no progress fill) */
+  .fi.on .bar::after,.fi.on[data-k] .bar::after{animation:none;height:100%}
+  .about .tile{padding:32px;grid-template-columns:1fr;gap:20px}
+  .about .tile>div{grid-column:auto;grid-row:auto;border-left:0;padding-left:0}
+}
+@media (max-width:560px){
+  footer .reach{flex-wrap:wrap;gap:12px 20px}
+  footer .row{gap:6px}
+  .wrap{padding:0 16px}
+  .stage .tag-l{display:none}
+  .top .wrap{padding:0 16px;gap:10px}
+  .brand{font-size:17px;gap:8px;min-width:0;white-space:nowrap}
+  .right{gap:6px;flex:none}
+  .top .btn.on{padding:0 12px;font-size:13px}
+  .lang-btn{min-width:38px;padding:0 8px}
+  #snd{width:36px}
+  .read.l{left:6px}.read.r{right:6px}
+  .read .sm{display:none}
+  .read .num{font-size:18px}
+  .abrow{grid-template-columns:92px 1fr}
+  .about .tile{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .grid .beats{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span>Tomás Vanderhoeven</a>
+    <nav class="links" aria-label="Principal" data-i18n-aria="navMain">
+      <a href="#muestras">Portfolio</a><a href="#audio">Audio</a><a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a>
+    </nav>
+    <div class="right">
+      <button class="lang-btn" id="lang" type="button" aria-label="Ver la página en inglés" data-i18n-aria="langBtn"><span data-i18n="langShort">EN</span></button>
+      <button class="icon-btn" id="snd" type="button" aria-pressed="false" aria-label="Activar sonidos de la interfaz">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" opacity=".35"/></svg>
+      </button>
+      <a class="btn on" href="#contacto" data-i18n="contactBtn">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="stage" id="reel">
+      <div class="fallback" aria-hidden="true"><svg data-wave="7" data-n="160" viewBox="0 0 800 100" preserveAspectRatio="none"></svg></div>
+      <video id="bgv" muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="video/reel.mp4" type="video/mp4">
+      </video>
+      <div class="copy">
+        <p class="kick" data-i18n="heroKick">Postproducción de audio · Publicidad, podcast y branded content</p>
+        <h1 id="h1" class="disp"><span data-i18n="h1a">Post-Producción.</span><span data-i18n="h1b">Diseño de sonido.</span><span data-i18n="h1c">Mezcla y mastering.</span></h1>      </div>
+      <span class="sm tag-l">Reel 2026, 58 s</span>
+      <button class="icon-btn vctrl" type="button" id="vctrl" aria-label="Pausar video de fondo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="vctrlIco"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+    </div>
+    <div class="grid" aria-hidden="true">
+      <div class="beats"></div>
+      <span class="mid"></span>
+      <svg class="hwave" data-wave="31" data-n="220" viewBox="0 0 1100 120" preserveAspectRatio="none"></svg>
+      <div class="read l"><span class="num o tcv" id="tc">01:00:00:00</span></div>
+      <div class="read r"><span class="num">-14.0 LUFS</span></div>
+    </div>
+  </section>
+
+
+  <!-- samples -->
+  <!-- section 2: portfolio -->
+  <section class="sec s2" id="muestras" aria-labelledby="h-m">
+    <div class="pin">
+    <div class="wrap">
+      <h2 class="idx about-idx" id="h-m"><b>01</b>Portfolio</h2>
+      <div class="feature">
+        <div class="fmedia">
+          <figure class="fm on vert" data-i="0" data-yt="ci78DjVvHB4">
+            <img class="ytthumb" src="https://i.ytimg.com/vi/ci78DjVvHB4/hqdefault.jpg" alt="" loading="lazy">
+            <figcaption class="meta"><span class="tag">Short</span></figcaption>
+            <button class="play" type="button" aria-label="Reproducir Remake: diseño de sonido y música" data-i18n-aria="playPirates"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </figure>
+          <figure class="fm vert" data-i="1">
+            <video muted playsinline preload="none" poster="video/hellboy.jpg" data-src="video/hellboy.mp4"></video>
+            <figcaption class="meta"><span class="tag">Short</span><span class="num sm">0:43</span></figcaption>
+            <button class="play" type="button" aria-label="Reproducir Remake: diseño de sonido" data-i18n-aria="playHellboy" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </figure>
+        </div>
+        <ol class="flist">
+          <li class="fi on" data-i="0">
+            <span class="bar" aria-hidden="true"></span>
+            <h3><button class="fh" type="button" aria-expanded="true" aria-controls="fb0" id="fh0" data-i18n="pirTitle">Remake: diseño de sonido y música</button></h3>
+            <div class="fb" id="fb0" role="region" aria-labelledby="fh0"><div>
+              <p class="desc" data-i18n="pirDesc"><b>Remake personal</b> de <i>The Pirates! Band of Misfits</i>. Diseño de sonido, Foley, Mezcla y Masterización.</p>
+              <button class="btn ghost fplay" type="button" data-i18n="watch">Ver el proyecto</button>
+              <p class="sm vmsg" aria-live="polite"></p>
+            </div></div>
+          </li>
+          <li class="fi" data-i="1">
+            <span class="bar" aria-hidden="true"></span>
+            <h3><button class="fh" type="button" aria-expanded="false" aria-controls="fb1" id="fh1" data-i18n="hbTitle">Remake: diseño de sonido</button></h3>
+            <div class="fb" id="fb1" role="region" aria-labelledby="fh1"><div>
+              <p class="desc" data-i18n="hbDesc"><b>Remake personal</b> de <i>Hellboy</i>. Diseño de sonido, SFX, Foley, Mezcla y Mastering.</p>
+              <button class="btn ghost fplay" type="button" data-i18n="watch">Ver el proyecto</button>
+              <p class="sm vmsg" aria-live="polite"></p>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- section 3: audio samples -->
+  <section class="sec s4" id="audio" aria-label="Audio">
+    <div class="wrap">
+      <div class="pair"><div class="panel"><h3 data-i18n="abTitle">Edición de Sonido</h3><div class="ab"><div class="abrow" data-k="orig" data-src="audio/muestra-original.mp3"><button class="abbtn" type="button" aria-pressed="false" data-i18n="before">Antes</button><svg data-wave="5" data-n="70" data-raw="1" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="abrow" data-k="final" data-src="audio/muestra-final.mp3"><button class="abbtn" type="button" aria-pressed="false" data-i18n="after">Después</button><svg data-wave="5" data-n="70" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true"></svg></div><p class="status" aria-live="polite" data-i18n="abHint">Tocá Antes o Después para escuchar.</p></div></div><div class="panel"><p class="sm" data-i18n="samplesKick">Muestras sueltas</p><h3 data-i18n="samplesTitle">Pistas destacadas</h3><div class="embed" data-i18n="embed">[Tu reproductor de SoundCloud o similar]</div></div></div>
+    </div>
+  </section>
+
+  <!-- section 4: about + contact -->
+  <section class="sec s3" id="sobre-mi" aria-labelledby="h-a">
+    <div class="grid" aria-hidden="true">
+      <div class="beats"></div>
+      <span class="mid"></span>
+      <svg class="hwave" data-wave="47" data-n="220" viewBox="0 0 1100 120" preserveAspectRatio="none"></svg>
+      <div class="read l"><span class="num o tcv">01:00:00:00</span></div>
+      <div class="read r"><span class="num">-14.0 LUFS</span></div>
+    </div>
+    <div class="wrap">
+      <p class="idx about-idx"><b>02</b><span data-i18n="navAbout">Sobre mí</span></p>
+      <div class="about">
+        <div class="tile">
+          <h2 id="h-a" class="disp" data-i18n="aboutH">Tomás Vanderhoeven.</h2>
+          <p class="body" data-i18n="aboutBody">Técnico en sonido graduado de Escuela Tecson, especialización en postproducción de audio para publicidad, podcast y branded content. Sound design, foley, ADR, edición y restauración de diálogos, mezcla y masterización a los estándares de cada plataforma (LUFS).</p>
+          <div><ul class="logos"><li class="pt"><img src="img/logos/pro-tools.svg" alt="Pro Tools" title="Pro Tools" loading="lazy"></li><li class="rp"><img src="img/logos/reaper.svg" alt="REAPER" title="REAPER" loading="lazy"></li><li class="fl"><img src="img/logos/fl-studio.svg" alt="FL Studio" title="FL Studio" loading="lazy"></li><li class="iz"><img src="img/logos/izotope.svg" alt="iZotope RX" title="iZotope RX" loading="lazy"></li><li class="ua"><img src="img/logos/universal-audio.svg" alt="Universal Audio" title="Universal Audio" loading="lazy"></li><li class="ew"><img src="img/logos/eastwest.png" alt="EastWest" title="EastWest" loading="lazy"></li></ul></div>
+        </div>      </div>
+    </div>
+
+<footer id="contacto" aria-labelledby="h-c">
+  <div class="wrap">
+    <div class="who"><span data-i18n="footWho">Tomás Vanderhoeven, postproducción de audio</span><span class="sm" data-i18n="footSub">Sound design, edición de diálogos, mezcla y mastering. © 2026</span></div>
+    <div class="reach">
+    <h2 id="h-c" class="kick" data-i18n="contactH">Contacto:</h2>
+    <div class="row">
+        <a class="ico" href="https://www.instagram.com/vrn.audio/" target="_blank" rel="noopener" aria-label="Instagram: vrn.audio"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a class="ico" href="https://wa.me/542302206531" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
+        <a class="ico" href="https://www.linkedin.com/in/tom%C3%A1s-vanderhoeven-301432382/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6"/><circle cx="8" cy="7.6" r=".8" fill="currentColor"/><path d="M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg></a>
+        <a class="ico" href="mailto:vander.tomas.22@gmail.com" aria-label="Correo: vander.tomas.22@gmail.com" data-i18n-aria="mailAria"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        <a class="ico" href="https://www.upwork.com/freelancers/~01b9c2eb2bf495452a?viewMode=1" target="_blank" rel="noopener" aria-label="Upwork"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="translate(2.4 2.4) scale(.8)" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+    </div>
+    </div>
+  </div>
+</footer>
+  </section>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---------- language: Spanish / English ----------
+     Opens in Spanish for visitors in Spanish-speaking regions (by time zone) or with a Spanish browser,
+     in English for everyone else. #en / #es in the link forces a language; the ES/EN button switches
+     and the choice is remembered. */
+  const EN = {
+    docTitle: 'Tomás Vanderhoeven | Audio Post-Production',
+    metaDesc: 'Tomás Vanderhoeven, audio engineer. Audio post-production for advertising, podcasts and branded content: sound design, Foley, dialogue editing, mixing and mastering to LUFS delivery standards.',
+    navMain: 'Main', navAbout: 'About me', contactBtn: 'Contact', langShort: 'ES', langBtn: 'Ver la página en español',
+    heroKick: 'Audio post-production · Advertising, podcasts &amp; branded content',
+    h1a: 'Post-Production.', h1b: 'Sound Design.', h1c: 'Mix &amp; Mastering.',
+    playPirates: 'Play Remake: sound design and music', playHellboy: 'Play Remake: sound design',
+    pirTitle: 'Remake: sound design and music', hbTitle: 'Remake: sound design',
+    pirDesc: '<b>Personal remake</b> of <i>The Pirates! Band of Misfits</i>. Sound Design, Foley, Mixing and Mastering.',
+    hbDesc: '<b>Personal remake</b> of <i>Hellboy</i>. Sound Design, SFX, Foley, Mixing and Mastering.',
+    watch: 'Watch the project',
+    abTitle: 'Sound Editing', before: 'Before', after: 'After', abHint: 'Tap Before or After to listen.',
+    samplesKick: 'Selected samples', samplesTitle: 'Featured tracks', embed: '[Your SoundCloud player or similar]',
+    aboutH: 'Tomás Vanderhoeven.',
+    aboutBody: 'Audio engineer graduated from Tecson School, specialized in audio post-production for advertising, podcasts and branded content. Sound design, Foley, ADR, dialogue editing and restoration, mixing and mastering to each platform’s loudness standards (LUFS).',
+    gear: 'Gear &amp; tools',
+    footWho: 'Tomás Vanderhoeven, audio post-production',
+    footSub: 'Sound design, dialogue editing, mixing and mastering. © 2026',
+    contactH: 'Contact:', mailAria: 'Email: vander.tomas.22@gmail.com'
+  };
+  // strings built by scripts
+  const MSG = {
+    es: { sndOn: 'Desactivar sonidos de la interfaz', sndOff: 'Activar sonidos de la interfaz', bgPause: 'Pausar video de fondo', bgPlay: 'Reproducir video de fondo',
+          paused: 'Pausado.', playing: n => `Sonando: ${n}.`, missingAudio: f => `Falta el archivo ${f}. Agregalo a la carpeta audio/.`, missing: f => `Falta el archivo ${f}.`,
+          close: 'Cerrar video', dialog: 'Video del proyecto' },
+    en: { sndOn: 'Turn interface sounds off', sndOff: 'Turn interface sounds on', bgPause: 'Pause background video', bgPlay: 'Play background video',
+          paused: 'Paused.', playing: n => `Playing: ${n}.`, missingAudio: f => `Missing file ${f}.`, missing: f => `Missing file ${f}.`,
+          close: 'Close video', dialog: 'Project video' }
+  };
+  // time zones of Spanish-speaking countries
+  const ES_ZONES = /^(America\/(Argentina|Buenos_Aires|Cordoba|Mendoza|Catamarca|Jujuy|Rosario|Montevideo|Santiago|Punta_Arenas|Asuncion|La_Paz|Lima|Bogota|Caracas|Guayaquil|Mexico_City|Cancun|Merida|Monterrey|Chihuahua|Ciudad_Juarez|Hermosillo|Mazatlan|Tijuana|Matamoros|Bahia_Banderas|Ojinaga|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico)|Europe\/Madrid|Africa\/(Ceuta|Malabo)|Atlantic\/Canary|Pacific\/Galapagos|Chile\/)/;
+  function detectLang() {
+    const h = location.hash.slice(1).toLowerCase();
+    if (h === 'en' || h === 'es') return h;
+    try { const saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'es') return saved; } catch (_) {}
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+    if (ES_ZONES.test(tz)) return 'es';
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    return langs.some(l => /^es\b/i.test(l)) ? 'es' : 'en';
+  }
+  let LANG = 'es';
+  const t = k => MSG[LANG][k];
+  const i18nEls = [...document.querySelectorAll('[data-i18n]')], i18nAria = [...document.querySelectorAll('[data-i18n-aria]')];
+  i18nEls.forEach(el => { el.dataset.es = el.innerHTML; });
+  i18nAria.forEach(el => { el.dataset.esAria = el.getAttribute('aria-label'); });
+  const metaDesc = document.querySelector('meta[name="description"]'), metaEs = metaDesc && metaDesc.content;
+  const langHooks = [];                               // other parts refresh their own labels on a switch
+  function setLang(l, save) {
+    LANG = l;
+    document.documentElement.lang = l;
+    i18nEls.forEach(el => { const v = l === 'en' ? EN[el.dataset.i18n] : el.dataset.es; if (v != null) el.innerHTML = v; });
+    i18nAria.forEach(el => { const v = l === 'en' ? EN[el.dataset.i18nAria] : el.dataset.esAria; if (v != null) el.setAttribute('aria-label', v); });
+    document.title = l === 'en' ? EN.docTitle : document.querySelector('title').dataset.es;
+    if (metaDesc) metaDesc.content = l === 'en' ? EN.metaDesc : metaEs;
+    if (save) { try { localStorage.setItem('lang', l); } catch (_) {} }
+    langHooks.forEach(fn => fn());
+  }
+  setLang(detectLang());
+  document.getElementById('lang').addEventListener('click', () => setLang(LANG === 'en' ? 'es' : 'en', true));
+  addEventListener('hashchange', () => { const h = location.hash.slice(1).toLowerCase(); if (h === 'en' || h === 'es') setLang(h, true); });
+
+  /* ---------- waveforms ---------- */
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  document.querySelectorAll('svg[data-wave]').forEach(svg => {
+    const r = rng(+svg.dataset.wave * 997), n = +svg.dataset.n, raw = svg.dataset.raw;
+    const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number), step = W / n, mid = H / 2;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const env = .45 + .55 * Math.abs(Math.sin(i / n * Math.PI * 5));
+      let a = raw ? .3 + r() * .7 : env * (.3 + r() * .7);
+      if (raw && r() > .88) a = 1;
+      const h = Math.max(1, a * (mid - 1)), x = (i + .5) * step;
+      d += `M${x.toFixed(1)} ${(mid - h).toFixed(1)}V${(mid + h).toFixed(1)}`;
+    }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); p.setAttribute('class', 'wv'); p.setAttribute('stroke-width', Math.max(1, step * .45));
+    if (!svg.closest('.abrow')) p.setAttribute('stroke', svg.closest('.grid') ? 'rgba(235,232,225,.35)' : 'rgba(235,232,225,.28)');
+    svg.appendChild(p);
+  });
+
+  /* ---------- live waveform in the timecode strips ----------
+     Every bar moves in its own way: its own speed, timing, height range and a bit of flutter,
+     like a live meter. A soft pulse on every beat (120 bpm) ties them together.
+     Only runs while a strip is on screen; respects reduced motion. */
+  if (!rm) {
+    const hash = (k, s) => { const v = Math.sin(k * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+    const strips = [...document.querySelectorAll('.grid .hwave')].map(svg => {
+      const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+      const n = +svg.dataset.n, seed = +svg.dataset.wave;
+      // a personality for each bar
+      const bars = Array.from({ length: n }, (_, i) => ({
+        f1: 0.15 + hash(i, seed) * 1.0,             // main speed (cycles per second), slow and calm
+        f2: 0.6 + hash(i + 999, seed) * 1.8,        // flutter speed
+        p1: hash(i + 77, seed) * Math.PI * 2,       // timing offsets
+        p2: hash(i + 555, seed) * Math.PI * 2,
+        lo: 0.08 + hash(i + 33, seed) * 0.25,       // quietest it gets
+        hi: 0.45 + hash(i + 11, seed) * 0.55,       // loudest it gets
+        env: 0.55 + 0.45 * Math.abs(Math.sin(i / n * Math.PI * 5 + seed))
+      }));
+      return { svg, path: svg.querySelector('path'), n, W, H, bars, on: false };
+    });
+    const vis = new IntersectionObserver(es => es.forEach(e => { const st = strips.find(x => x.svg === e.target); if (st) st.on = e.isIntersecting; }));
+    strips.forEach(st => vis.observe(st.svg));
+    let lastDraw = 0;
+    const draw = now => {
+      requestAnimationFrame(draw);
+      if (now - lastDraw < 33) return;                 // ~30 fps is plenty for this
+      lastDraw = now;
+      const t = now / 1000;
+      const beat = (t % 0.5) / 0.5, pulse = 0.82 + 0.18 * Math.exp(-beat * 6);
+      strips.forEach(st => {
+        if (!st.on) return;
+        const step = st.W / st.n, mid = st.H / 2;
+        let d = '';
+        st.bars.forEach((b, i) => {
+          // 0..1 mix of a slow swing and a quick flutter, different for every bar
+          const m = 0.5 + 0.35 * Math.sin(t * b.f1 * Math.PI * 2 + b.p1) + 0.15 * Math.sin(t * b.f2 * Math.PI * 2 + b.p2);
+          const a = (b.lo + (b.hi - b.lo) * m) * b.env * pulse;
+          const h = Math.max(1, a * (mid - 1)), x = (i + 0.5) * step;
+          d += `M${x.toFixed(1)} ${(mid - h).toFixed(1)}V${(mid + h).toFixed(1)}`;
+        });
+        st.path.setAttribute('d', d);
+      });
+    };
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- menu bar: follows the scroll out of view going down, slides back going up ---------- */
+  {
+    const hdr = document.querySelector('.top'), root = document.documentElement, H = 64;
+    let lastY = scrollY, off = 0, idle = 0;
+    const RATE = 0.3;                                  // the bar moves at 30% of the page speed: ~210px of scroll to hide or show
+    const apply = () => {
+      hdr.style.translate = `0 ${-off}px`;
+      hdr.style.opacity = (1 - 0.5 * off / H).toFixed(3);   // and fades a little as it goes
+      root.style.setProperty('--hdr', (H - off) + 'px');
+    };
+    addEventListener('scroll', () => {
+      const y = scrollY, dy = y - lastY; lastY = y;
+      root.classList.remove('hdr-snap');
+      off = y <= 0 ? 0 : Math.max(0, Math.min(H, off + dy * RATE));
+      apply();
+      clearTimeout(idle);
+      idle = setTimeout(() => {                                 // when the scroll stops halfway, finish the move gently
+        if (off > 0 && off < H) { root.classList.add('hdr-snap'); off = off > H / 2 ? H : 0; apply(); }
+      }, 250);
+    }, { passive: true });
+    hdr.addEventListener('focusin', () => { root.classList.add('hdr-snap'); off = 0; apply(); }); // keyboard users always see it
+  }
+
+  /* ---------- UI sounds (off by default) ---------- */
+  let ctx = null, soundOn = false;
+  const snd = document.getElementById('snd'), sndWave = document.getElementById('sndWave');
+  const blip = (f = 660) => {
+    if (!soundOn) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.frequency.value = f; g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.0001, t + .09);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .1);
+  };
+  snd.addEventListener('click', () => {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    soundOn = !soundOn; snd.setAttribute('aria-pressed', soundOn);
+    snd.setAttribute('aria-label', soundOn ? t('sndOn') : t('sndOff'));
+    sndWave.setAttribute('opacity', soundOn ? 1 : .35); blip(soundOn ? 990 : 495);
+  });
+  langHooks.push(() => snd.setAttribute('aria-label', soundOn ? t('sndOn') : t('sndOff')));
+
+  /* ---------- hero background video ---------- */
+  const stage = document.getElementById('reel'), bgv = document.getElementById('bgv');
+  const vctrl = document.getElementById('vctrl'), vIco = document.getElementById('vctrlIco');
+  const PAUSE = '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>', PLAY = '<path d="M8 5v14l11-7z"/>';
+  const setV = playing => { vIco.innerHTML = playing ? PAUSE : PLAY; vctrl.setAttribute('aria-label', playing ? t('bgPause') : t('bgPlay')); };
+  langHooks.push(() => setV(!bgv.paused));
+  const showVideo = () => stage.classList.add('has-video');
+  bgv.addEventListener('loadeddata', showVideo);
+  bgv.addEventListener('playing', showVideo);
+  if (bgv.readyState >= 2) showVideo();            // it may already have loaded before this script ran
+
+  /* Title colour that follows the video: a few times a second, look at the part of the frame
+     behind each line of the title (after the page's dark overlay), and give that line the palette
+     colour with the most contrast: paper #EBE8E1, ink #0F0F0E or signal orange #FF4F1A. */
+  {
+    const PALETTE = [
+      { c: '#EBE8E1', rgb: [235, 232, 225], sh: 'rgba(15,15,14,.5)' },
+      { c: '#0F0F0E', rgb: [15, 15, 14], sh: 'rgba(235,232,225,.35)' },
+      { c: '#FF4F1A', rgb: [255, 79, 26], sh: 'rgba(15,15,14,.45)' }
+    ];
+    const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const targets = [...stage.querySelectorAll('.copy .kick, .stage h1 span')];
+    targets.forEach(el => { el._pick = 0; });
+    const cv = document.createElement('canvas'); cv.width = 192; cv.height = 108;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    let tainted = false;
+    const sample = () => {
+      if (tainted || !stage.classList.contains('has-video') || bgv.readyState < 2) return;
+      const sr = stage.getBoundingClientRect();
+      if (sr.bottom < 0 || sr.top > innerHeight) return;          // hero off screen: nothing to do
+      try { cx.drawImage(bgv, 0, 0, cv.width, cv.height); } catch (_) { return; }
+      // how the video is laid out (object-fit: cover)
+      const vw = bgv.videoWidth, vh = bgv.videoHeight, sc = Math.max(sr.width / vw, sr.height / vh);
+      const ox = (sr.width - vw * sc) / 2, oy = (sr.height - vh * sc) / 2, k = cv.width / vw;
+      targets.forEach(el => {
+        const r = el.getBoundingClientRect();
+        let x = ((r.left - sr.left - ox) / sc) * k, y = ((r.top - sr.top - oy) / sc) * k;
+        let w = (r.width / sc) * k, h = (r.height / sc) * k;
+        x = Math.max(0, Math.floor(x)); y = Math.max(0, Math.floor(y));
+        w = Math.max(1, Math.min(cv.width - x, Math.ceil(w))); h = Math.max(1, Math.min(cv.height - y, Math.ceil(h)));
+        let d; try { d = cx.getImageData(x, y, w, h).data; } catch (_) { tainted = true; return; }
+        let R = 0, G = 0, B = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; }
+        // the dark overlay actually on top of the video at this spot: left gradient (55% at the left edge,
+        // gone at 55% of the width) plus a little of the vignette
+        const midX = (r.left + r.width / 2 - sr.left) / sr.width;
+        const a = Math.min(0.75, 0.55 * Math.max(0, 1 - midX / 0.55) + 0.08);
+        const bg = [R / n * (1 - a) + 15 * a, G / n * (1 - a) + 15 * a, B / n * (1 - a) + 14 * a];
+        const bgL = lum(bg);
+        // follow the video: bright behind → ink, mid → paper, very dark → signal orange,
+        // but only colours that stay readable (3:1 for the big title, 4.5:1 for the small label)
+        const minC = el.tagName === 'SPAN' ? 3 : 4.5;
+        const band = bgL > 0.15 + (el._band === 'light' ? -0.02 : 0.02) ? 'light'
+                   : bgL < 0.045 + (el._band === 'dark' ? 0.01 : -0.01) ? 'dark' : 'mid';   // small margins: no flicker
+        el._band = band;
+        const order = band === 'light' ? [1, 0, 2] : band === 'dark' ? [2, 0, 1] : [0, 2, 1];
+        const scores = PALETTE.map(p => contrast(p.rgb, bg));
+        // also check point by point: a colour that blends into more than 12% of what is behind it
+        // (contrast under 2:1, e.g. orange over orange parts of a spectrogram) is not allowed
+        const pl = PALETTE.map(p => lum(p.rgb)), clash = [0, 0, 0];
+        let warm = 0;                                   // orange / amber areas behind (same hue as the signal colour)
+        for (let i = 0; i < d.length; i += 4) {
+          const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2];
+          if (r0 > 110 && r0 > g0 && g0 >= b0 && r0 - b0 > 60) warm++;
+          const px = lum([r0 * (1 - a) + 15 * a, g0 * (1 - a) + 15 * a, b0 * (1 - a) + 14 * a]);
+          for (let j = 0; j < 3; j++) { const hi = Math.max(px, pl[j]), lo = Math.min(px, pl[j]); if ((hi + 0.05) / (lo + 0.05) < 2) clash[j]++; }
+        }
+        if (warm / n > 0.06) clash[2] = n;              // orange over orange: never
+        const ok = j => scores[j] >= minC && clash[j] / n <= 0.12;
+        let best = order.find(ok);
+        if (best === undefined) best = scores.indexOf(Math.max(...scores));
+        if (best !== el._pick || !el.style.getPropertyValue('--tc')) {
+          el._pick = best;
+          el.style.setProperty('--tc', PALETTE[best].c);
+          el.style.setProperty('--tsh', PALETTE[best].sh);
+        }
+      });
+    };
+    setInterval(sample, 300);
+  }
+  bgv.addEventListener('play', () => setV(true));
+  bgv.addEventListener('pause', () => setV(false));
+  if (rm) setV(false); else bgv.play().catch(() => {});
+  vctrl.addEventListener('click', () => bgv.paused ? bgv.play() : bgv.pause());
+
+  /* ---------- hero timecode (25 fps) ---------- */
+  const tcs = document.querySelectorAll('.tcv'), t0 = performance.now(), p2 = n => String(n).padStart(2, '0');
+  setInterval(() => {
+    const f = Math.floor((performance.now() - t0) / 40);
+    const txt = `01:${p2(Math.floor(f / 1500) % 60)}:${p2(Math.floor(f / 25) % 60)}:${p2(f % 25)}`;
+    tcs.forEach(el => { el.textContent = txt; });
+  }, 40);
+
+
+
+  /* ---------- portfolio showcase ---------- */
+  const feat = document.querySelector('.feature');
+  const figsEl = [...feat.querySelectorAll('.fm')], itemsEl = [...feat.querySelectorAll('.fi')];
+  let curP = 0;
+  const PLAYI = '<path d="M8 5v14l11-7z"/>', PAUSEI = '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>';
+  function stopVideos() {
+    figsEl.forEach(f => {
+      const fv = f.querySelector('video'); if (fv) fv.pause(); f.classList.remove('playing');
+      f.querySelectorAll('iframe').forEach(i => i.remove());
+      f.querySelector('.play svg').innerHTML = PLAYI;
+    });
+    feat.classList.remove('paused-video');
+  }
+  function setProject(i, user) {
+    if (!itemsEl.length) return;                      // empty carousel: nothing to switch
+    curP = (i + itemsEl.length) % itemsEl.length;
+    stopVideos();
+    itemsEl.forEach((li, k) => {
+      const on = k === curP;
+      li.classList.toggle('on', on);
+      li.querySelector('.fh').setAttribute('aria-expanded', on);
+      li.querySelector('.vmsg').textContent = '';
+    });
+    figsEl.forEach((f, k) => {
+      f.classList.toggle('on', k === curP);
+      f.querySelector('.play').tabIndex = k === curP ? 0 : -1;
+    });
+    // restart the progress fill by switching between two identical keyframes (keeps the square→bar transition)
+    const li = itemsEl[curP]; li.dataset.k = li.dataset.k === 'b' ? 'a' : 'b';
+    if (user) blip(820);
+  }
+  // auto-advance when the orange bar fills; hovering or focusing the block pauses it
+  itemsEl.forEach(li => li.querySelector('.bar').addEventListener('animationend', () => {
+    if (li.classList.contains('on') && !feat.classList.contains('wheel')) setProject(curP + 1);
+  }));
+
+  // Pinned, scroll-driven portfolio (desktop): the section sticks to the screen while the page keeps
+  // scrolling normally (smooth, never blocked). How far you are through the section decides the project
+  // on show and how full its bar is. Past the last project the section simply scrolls away.
+  const sec2 = document.getElementById('muestras'), NAV = 64;
+  const wide = matchMedia('(min-width:901px)');
+  sec2.style.setProperty('--n', itemsEl.length);
+  const setP = v => feat.style.setProperty('--p', Math.max(0, Math.min(1, v)).toFixed(3));
+  const runway = () => sec2.offsetHeight - (innerHeight - NAV);       // scroll distance while pinned
+  const progress = () => Math.max(0, Math.min(1, (NAV - sec2.getBoundingClientRect().top) / Math.max(1, runway())));
+  function syncPortfolio() {
+    if (!wide.matches) { feat.classList.remove('wheel'); return; }
+    feat.classList.add('wheel');                       // bar follows the scroll instead of the timer
+    if (!itemsEl.length) return;
+    const n = itemsEl.length, x = progress() * n;
+    const i = Math.min(n - 1, Math.floor(x));
+    if (i !== curP) setProject(i);
+    setP(x - i);
+  }
+  let rafP = 0;
+  addEventListener('scroll', () => { if (!rafP) rafP = requestAnimationFrame(() => { rafP = 0; syncPortfolio(); }); }, { passive: true });
+  addEventListener('resize', syncPortfolio);
+  wide.addEventListener('change', syncPortfolio);
+  // clicking a project title on desktop scrolls the page to that project's stretch
+  function scrollToProject(k) {
+    const y = scrollY + sec2.getBoundingClientRect().top - NAV + (k + 0.02) / itemsEl.length * runway();
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: rm ? 0 : 1 }); else window.scrollTo({ top: y, behavior: rm ? 'auto' : 'smooth' });
+  }
+  syncPortfolio();
+  const pause = on => feat.classList.toggle('paused', on || feat.matches(':hover') || feat.contains(document.activeElement) || figsEl.some(f => f.classList.contains('playing')));
+  feat.addEventListener('pointerenter', () => pause(true));
+  feat.addEventListener('pointerleave', () => pause(false));
+  feat.addEventListener('focusin', () => pause(true));
+  feat.addEventListener('focusout', () => setTimeout(() => pause(false)));
+  if (rm) feat.classList.add('manual');
+  itemsEl.forEach((li, k) => li.querySelector('.fh').addEventListener('click', () => { if (wide.matches) scrollToProject(k); else setProject(k, true); }));
+
+  // play the current project's video inside the big panel
+  // Playing a project: the video glides from the carousel to the middle of the screen, the page blurs
+  // behind it, and it plays there. Closing (X, Esc, click outside, or the end of the video) glides it back.
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.innerHTML = '<div class="lb-bg"></div><div class="lb-box" role="dialog" aria-modal="true" aria-label="' + t('dialog') + '"></div>' +
+    '<button class="lb-x" type="button" aria-label="' + t('close') + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  document.body.appendChild(lb);
+  const lbBox = lb.querySelector('.lb-box'), lbX = lb.querySelector('.lb-x');
+  langHooks.push(() => { lbX.setAttribute('aria-label', t('close')); lbBox.setAttribute('aria-label', t('dialog')); });
+  const EASE = 'cubic-bezier(.22,1,.36,1)', DUR = rm ? 0 : 700;
+  let lbFig = null, lbVid = null, busy = false;
+  const lbTarget = () => {
+    const h = Math.min(innerHeight * 0.88, innerWidth * 0.92 * 16 / 9), w = h * 9 / 16;
+    return { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
+  };
+  const place = r => Object.assign(lbBox.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  const flip = (from, to) => `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`;
+  const lock = on => {
+    document.documentElement.classList.toggle('lb-lock', on);
+    if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
+  };
+
+  function openLB(f) {
+    if (busy || lbFig) return;
+    busy = true; lbFig = f;
+    const from = f.getBoundingClientRect(), to = lbTarget(), msg = itemsEl[curP].querySelector('.vmsg');
+    lbBox.innerHTML = '';
+    const v = f.querySelector('video');
+    if (v) { lbVid = v; if (!v.src) v.src = v.dataset.src; lbBox.appendChild(v); }
+    else { const img = f.querySelector('.ytthumb'); if (img) lbBox.appendChild(img.cloneNode()); }
+    f.classList.add('lb-out');
+    place(to);
+    lb.classList.add('shown'); requestAnimationFrame(() => lb.classList.add('open'));
+    lock(true); pause(true); blip(880);
+    lbBox.animate([{ transform: flip(from, to), borderRadius: '8px' }, { transform: 'none', borderRadius: '24px' }], { duration: DUR, easing: EASE })
+      .finished.then(() => {
+        busy = false;
+        lbX.focus({ preventScroll: true });
+        if (lbVid) {
+          lbVid.muted = false; lbVid.controls = true;
+          lbVid.play().catch(() => { msg.textContent = t('missing')(lbVid.dataset.src); closeLB(); });
+        } else if (f.dataset.yt) {
+          const ifr = document.createElement('iframe');
+          ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.yt + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
+          ifr.title = f.querySelector('.play').getAttribute('aria-label');
+          ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+          lbBox.appendChild(ifr);
+        }
+      });
+  }
+
+  function closeLB() {
+    if (busy || !lbFig) return;
+    busy = true;
+    const f = lbFig, to = f.getBoundingClientRect(), from = lbTarget();
+    if (lbVid) { lbVid.pause(); lbVid.controls = false; }
+    lbBox.querySelectorAll('iframe').forEach(i => i.remove());       // the cover stays under it for the trip back
+    lb.classList.remove('open');
+    lbBox.animate([{ transform: 'none', borderRadius: '24px' }, { transform: flip(to, from), borderRadius: '8px' }], { duration: DUR, easing: EASE, fill: 'forwards' })
+      .finished.then(anim => {
+        if (lbVid) {                                    // back into the carousel, showing its cover again
+          lbVid.removeAttribute('src'); lbVid.load();
+          f.insertBefore(lbVid, f.firstChild); lbVid = null;
+        }
+        lbBox.getAnimations().forEach(x => x.cancel());
+        lbBox.innerHTML = '';
+        f.classList.remove('lb-out');
+        lb.classList.remove('shown');
+        lock(false); pause(false);
+        lbFig = null; busy = false;
+        f.querySelector('.play').focus({ preventScroll: true });
+      });
+  }
+  lb.querySelector('.lb-bg').addEventListener('click', closeLB);
+  lbX.addEventListener('click', closeLB);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lbFig) closeLB(); });
+  addEventListener('resize', () => { if (lbFig && !busy) place(lbTarget()); });
+
+  // videos only play while you're in the Portfolio section: leaving it closes the player,
+  // and switching to another tab or app pauses it
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && lbFig) closeLB(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(sec2);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden || !lbFig) return;
+    if (lbVid) lbVid.pause();
+    const ifr = lbBox.querySelector('iframe');
+    if (ifr) ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+  });
+
+  function playCurrent() {
+    const f = figsEl[curP];
+    // YouTube project whose owner blocks embedding: open it on YouTube in a new tab
+    if (f.dataset.href) { window.open(f.dataset.href, '_blank', 'noopener'); blip(880); return; }
+    openLB(f);
+  }
+  figsEl.forEach(f => {
+    f.querySelector('.play').addEventListener('click', playCurrent);
+    const fv = f.querySelector('video'); if (fv) fv.addEventListener('ended', closeLB);
+  });
+  itemsEl.forEach(li => li.querySelector('.fplay').addEventListener('click', playCurrent));
+
+  /* ---------- about photo: pans from the head down to the processors while scrolling ---------- */
+  const aboutTile = document.querySelector('.about .tile');
+  if (aboutTile && !rm) {
+    // framing is set in photo coordinates (fraction of the photo's height), so it holds at any box size:
+    // the box's top edge starts at the top of the monitors and glides down a little, onto the processors
+    const PHOTO_RATIO = 2000 / 1125, TOP_START = 0.315, TOP_END = 0.38;
+    const pos = (edgePx, imgH, boxH) => Math.max(0, Math.min(100, edgePx / Math.max(1, imgH - boxH) * 100));
+    // target follows the scroll; the shown position eases toward it slowly
+    let cur = null, target = 0, rafB = 0;
+    const calcTarget = () => {
+      const r = aboutTile.getBoundingClientRect(), y = scrollY;
+      const end = document.documentElement.scrollHeight - innerHeight;   // bottom of the page
+      const start = Math.min(y + r.top - innerHeight * 0.95, end - 300); // tile starts entering
+      const t = Math.max(0, Math.min(1, (y - start) / Math.max(1, end - start)));
+      // on narrow, tall boxes (phones) zoom the photo in so no more than ~36% of its height shows (no legs)
+      const zoom = Math.max(1, r.height / (r.width * PHOTO_RATIO) / 0.36);
+      aboutTile.style.setProperty('--bz', zoom > 1 ? (zoom * 100).toFixed(1) + '% auto' : 'cover');
+      const imgH = r.width * zoom * PHOTO_RATIO;
+      const FROM = pos(TOP_START * imgH, imgH, r.height), TO = pos(TOP_END * imgH, imgH, r.height);
+      target = FROM + (TO - FROM) * t * t * (3 - 2 * t);
+      if (cur === null) cur = target;
+      if (!rafB) rafB = requestAnimationFrame(step);
+    };
+    let lastT = 0;
+    const step = now => {
+      rafB = 0;
+      const dt = lastT ? Math.min(64, now - lastT) : 16; lastT = now;
+      // frame-rate independent glide, and never more than ~0.35% per frame
+      const d = (target - cur) * (1 - Math.pow(1 - 0.018, dt / 16.7));
+      cur += Math.max(-0.35, Math.min(0.35, d));
+      if (Math.abs(target - cur) < 0.02) { cur = target; lastT = 0; } else rafB = requestAnimationFrame(step);
+      aboutTile.style.setProperty('--by', cur.toFixed(2) + '%');
+    };
+    addEventListener('scroll', calcTarget, { passive: true });
+    addEventListener('resize', calcTarget);
+    calcTarget();
+  }
+
+  /* ---------- before / after players ---------- */
+  const players = [];
+  document.querySelectorAll('.ab').forEach(ab => {
+    const audio = new Audio(); audio.preload = 'none';
+    const rows = ab.querySelectorAll('.abrow'), st = ab.querySelector('.status');
+    let cur = null;
+    const reset = () => { cur = null; rows.forEach(r => { r.classList.remove('on'); r.querySelector('button').setAttribute('aria-pressed', 'false'); }); };
+    const stop = () => { audio.pause(); reset(); };
+    players.push(stop);
+    // only sounds while you're in the Portfolio section; leaving it (or switching tab) pauses it
+    const pauseHere = () => { if (cur) { stop(); st.textContent = t('paused'); } };
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseHere(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(ab.closest('section'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseHere(); });
+    rows.forEach(row => {
+      const k = row.dataset.k, b = row.querySelector('button'), src = row.dataset.src;
+      b.addEventListener('click', () => {
+        if (cur === k) { stop(); st.textContent = t('paused'); return; }
+        players.forEach(p => p !== stop && p());
+        const pos = audio.currentTime || 0; audio.pause(); reset();
+        row.classList.add('on'); b.setAttribute('aria-pressed', 'true'); cur = k;
+        audio.src = src;
+        audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = pos; } catch (_) {} }, { once: true });
+        audio.play().then(() => { st.textContent = t('playing')(b.textContent); })
+          .catch(() => { reset(); st.textContent = t('missingAudio')(src); });
+        blip(k === 'orig' ? 600 : 900);
+      });
+    });
+    audio.addEventListener('ended', reset);
+  });
+
+
+  /* ---------- Questrade-style motion ---------- */
+  if (!rm) {
+    // smooth, inertial page scroll (Lenis); the carousel keeps its own sideways wheel
+    if (window.Lenis) {
+      const lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.8, smoothWheel: true });
+      window.__lenis = lenis;
+      const loop = t => { lenis.raf(t); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', async e => {
+        const id = a.getAttribute('href');
+        const el = id.length > 1 && document.querySelector(id);
+        if (!el && id !== '#') return;
+        e.preventDefault();
+        // If the trip passes through the pinned portfolio, it is ONE continuous glide in which the
+        // pinned stretch is simply left out of the path: same speed curve from start to finish,
+        // no stop at the edge, and the projects never flick by (one crossfade at most).
+        const s2 = document.getElementById('muestras');
+        // going down the menu bar slides away, so the section can sit right at the top edge;
+        // going up the bar comes back, so leave room for it
+        const elTop = el ? el.getBoundingClientRect().top + scrollY : 0;
+        const from = scrollY, to = el ? Math.max(0, elTop - (elTop > scrollY ? 0 : 64)) : 0;
+        const pinStart = s2.offsetTop - 64, pinEnd = s2.offsetTop + s2.offsetHeight - innerHeight;
+        const crosses = pinEnd > pinStart + 10 && Math.min(from, to) < pinEnd - 1 && Math.max(from, to) > pinStart + 1;
+        if (!crosses) { lenis.scrollTo(to, { duration: 1.2 }); return; }
+        const gap = pinEnd - pinStart;
+        const virt = y => y <= pinStart ? y : y >= pinEnd ? y - gap : pinStart;   // page without the pinned stretch
+        const real = (v, down) => v < pinStart || (v === pinStart && !down) ? v : v + gap;
+        const v0 = virt(from), v1 = virt(to), down = to > from;
+        const dur = 1200, t0 = performance.now();
+        const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // ease-in-out
+        lenis.start();
+        await new Promise(res => {
+          const step = now => {
+            const k = Math.min(1, (now - t0) / dur);
+            lenis.scrollTo(real(v0 + (v1 - v0) * ease(k), down), { immediate: true, force: true });
+            if (k < 1) requestAnimationFrame(step); else res();
+          };
+          requestAnimationFrame(step);
+        });
+        lenis.scrollTo(to, { immediate: true, force: true });
+      }));
+    }
+
+    // blocks rise and fade in the first time they enter the screen
+    const groups = [
+      ['#muestras .about-idx'], ['.feature', ':scope > *'], ['.pair', '.panel'],
+      ['#sobre-mi .about-idx'], ['.about .tile'], ['footer .wrap', ':scope > *']
+    ];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target._rv.forEach(el => el.classList.add('in'));
+      io.unobserve(e.target);
+    }), { threshold: 0.15 });
+    groups.forEach(([sel, kids]) => {
+      const host = document.querySelector(sel);
+      if (!host) return;
+      const items = kids ? [...host.querySelectorAll(kids)] : [host];
+      items.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i * 0.09) + 's'); });
+      host._rv = items;
+      io.observe(host);
+    });
+  }
+})();
+</script>
+</body>
+</html>

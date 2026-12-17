@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>FL Studio</title>
+<defs><mask id="m"><rect width="100" height="100" fill="#fff"/>
+<path fill="#000" d="M43 32C58 28 70 38 67 56C64 74 52 88 44 87C35 86 31 72 32 57C33 43 36 35 43 32Z"/>
+<g fill="#000" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M24 33C29 23 41 20 52 26C46 34 34 37 24 33Z"/><path d="M47 29C54 19 67 19 76 28C72 39 62 43 53 41C54 35 51 31 47 29Z"/></g>
+<path d="M53 26C55 17 61 11 69 6" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/></mask></defs>
+<circle cx="50" cy="50" r="48" fill="#000" mask="url(#m)"/></svg>
