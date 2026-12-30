@@ -244,9 +244,9 @@ footer{margin-top:auto;background:var(--orange);color:#0F0F0E}
 .s3>.grid{flex:none;border-top:0}
 /* audio samples: before/after + tracks */
 .s4{padding:96px 0;border-top:1px solid var(--ink-2)}
-.s4 .pair{align-items:stretch}
-/* tracks panel: texts hidden for now (kept in the page, so the box keeps its size) */
-.s4 .panel [data-i18n="samplesKick"],.s4 .panel [data-i18n="samplesTitle"],.s4 .panel .embed{visibility:hidden}
+.s4 .pair{grid-template-columns:minmax(0,940px);justify-content:center}
+/* tracks panel: hidden for now (kept in the page); the before/after player sits alone, centred */
+.s4 .panel+.panel{display:none}
 
 /* on desktop every section is exactly one screen tall (below the 64px menu) */
 @media (min-width:901px){
