@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 /* light page (#EBE8E1); the menu bar, the waveform strips, the hero video and the cards stay dark */
 :root{--page:#DCD8CF;--ink:#0F0F0E;--ink-7:#0F0F0E;--ink-2:rgba(15,15,14,.14)}
 body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-.top,.grid,.stage,.panel,.fmedia,.about .tile,.win{color:var(--paper)}
+.top,.grid,.stage,.panel,.fmedia,.about .tile{color:var(--paper)}
 .grid{background:var(--black)}
 h1,h2,h3,p,ul,figure,blockquote{margin:0}
 ul{padding:0;list-style:none}
@@ -48,10 +48,9 @@ button{font:inherit;color:inherit}
 /* the menu slides away with the scroll going down and comes back going up; content pinned under it follows */
 .hdr-snap .top{transition:translate .7s var(--ease-out),opacity .7s var(--ease-out)}
 .hdr-snap .s2 .pin{transition:top .7s var(--ease-out)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;max-width:none}
+.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px var(--display);letter-spacing:-.03em}
-.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:8px 0 0 -2px var(--paper)}
-.top .wrap{position:relative}
+.brand .blogo{flex:none;width:52px;height:52px;margin:-10px -4px -10px -8px}
 .links{display:flex;gap:26px;position:absolute;left:50%;transform:translateX(-50%)}
 .links a{font:500 14px var(--sans);color:var(--paper-7);text-decoration:none;padding:10px 0}
 .links a:hover{color:var(--paper)}
@@ -63,10 +62,8 @@ button{font:inherit;color:inherit}
 .icon-btn[aria-pressed="true"]{color:var(--orange)}
 
 /* hero */
-.hero{padding:72px 0 0}
 .kick{display:flex;align-items:center;gap:10px;font:500 13px var(--sans);color:var(--paper-7)}
 .kick::before{content:"";width:7px;height:7px;background:var(--orange)}
-.hero{padding-top:0}
 /* section 1 (video + waveform strip) fills the whole screen under the menu */
 .hero{height:max(520px,calc(100vh - 64px));height:max(520px,calc(100svh - 64px));display:flex;flex-direction:column}
 .hero .grid{flex:none}
@@ -76,14 +73,27 @@ button{font:inherit;color:inherit}
 .stage .fallback svg{width:100%;height:56%;opacity:.55}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .stage.has-video video{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,rgba(0,0,0,.15));pointer-events:none;transition:opacity 1s ease}
-.stage .copy{position:relative;z-index:1;padding:64px 24px 64px max(32px,calc((100vw - 1280px)/2 + 32px));display:flex;flex-direction:column;align-items:flex-start}
-.hero h1{font-size:clamp(44px,7.4vw,112px);margin-top:24px}
+.stage::after{content:"";position:absolute;inset:0;background:var(--vignette),linear-gradient(90deg,rgba(15,15,14,.55),rgba(15,15,14,0) 55%);pointer-events:none;transition:opacity 1s ease}
+.stage .copy{position:relative;z-index:1;justify-self:stretch;--pl:max(32px,6vw);padding:20px 24px 48px var(--pl);display:flex;flex-direction:column;align-items:flex-start}
+/* the small line above the title, a little bigger than the 13px labels elsewhere */
+.stage .copy .kick{font-size:15px}
+@media (max-width:560px){.stage .copy .kick{font-size:13.5px}}
+.hero h1{font-size:min(clamp(40px,6.6vw,100px),11svh);margin-top:24px}
+/* VRN Audio logo beside the title: two layers (ring + letters, bars) that take the colours of the title lines */
+/* centred on the screen above the text (the copy box has more padding on the left, so shift by half the difference) */
+.hlogo{flex:none;position:relative;align-self:center;margin-bottom:clamp(8px,1vw,16px);
+  translate:calc((24px - var(--pl)) / 2) 0;
+  width:min(clamp(180px,26vw,400px),max(100px,calc(72svh - 300px)));aspect-ratio:1;scale:.88;filter:drop-shadow(0 2px 24px var(--lsh,rgba(15,15,14,.5)))}
+.hlogo i{position:absolute;inset:0;transition:background-color .8s var(--ease-out);
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.hlogo .ring{--m:url(img/logo-hero-aro.png);background:var(--ring,var(--paper))}
+.hlogo .bars{--m:url(img/logo-hero-barras.png);background:var(--bars,var(--orange))}
+@media (max-width:900px){.hlogo{width:clamp(140px,40vw,220px)}}
 /* title colour follows the video behind it (set from JS, always a palette colour) */
 .stage .copy .kick,.stage h1 span{color:var(--tc,var(--paper));transition:color .8s var(--ease-out),text-shadow .8s var(--ease-out);
   text-shadow:0 2px 30px var(--tsh,rgba(15,15,14,.5))}
 .stage .tag-l{position:absolute;left:24px;bottom:20px;z-index:1;color:var(--paper-7)}
-.vctrl{position:absolute;right:16px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:var(--paper)}
+.vctrl{position:absolute;right:16px;bottom:10px;z-index:2;color:var(--paper);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px}
 .stage:not(.has-video) .vctrl{display:none}
 .hero h1 span{display:block}
 /* third line ("Mezcla y mastering.") a bit smaller than the rest */
@@ -96,31 +106,14 @@ button{font:inherit;color:inherit}
 @keyframes beat{to{transform:translateX(-256px)}}
 .grid .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-2)}
 .grid .hwave{position:absolute;left:0;right:0;top:50%;height:52px;transform:translateY(-50%);width:100%}
-.read{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:10px;background:var(--black);padding:6px 10px}
+.read{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:10px;background:#0F0F0E;padding:6px 10px;border:1px solid #0F0F0E;border-radius:4px}
 .read.l{left:22px}.read.r{right:22px}
 .read .num{font-size:22px;line-height:1}
 .read .o{color:var(--orange)}
 /* sections */
 .sec{padding:120px 0 0}
-.sh{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-bottom:48px}
-.sh .idx{display:flex;flex-direction:column;gap:4px;font:500 13px var(--sans);color:var(--paper-7)}
-.sh .idx b{font:300 13px var(--display);color:var(--orange)}
-.sh h2{font-size:clamp(40px,5.4vw,68px)}
-.sh p{max-width:58ch;margin-top:22px;color:var(--paper-7);font-size:18px}
 
-/* window chrome */
-.win{background:var(--tile);border-radius:8px;border:1px solid rgba(235,232,225,.12);overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(235,232,225,.12)}
-.lights{display:flex;gap:6px}.lights i{width:10px;height:10px;border-radius:50%;background:var(--tile-3)}
-.seg{display:flex;gap:2px;background:var(--black);padding:3px;border-radius:4px}
-.seg button{min-height:36px;padding:0 14px;border:0;border-radius:3px;background:transparent;color:var(--mute);font:500 13px var(--sans);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--tile-3);color:var(--paper)}
-.rec{display:flex;align-items:center;gap:8px;font-size:13px}
-.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
-
-/* reel */
-.reel .screen{position:relative;aspect-ratio:16/9;background:#0F0F0E;display:grid;place-items:center}
-.reel .screen svg{position:absolute;left:4%;width:92%;top:20%;height:60%}
+/* round orange play button */
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--orange);display:grid;place-items:center;cursor:pointer;position:relative}
 .play:hover{background:#FF6A3D}
 
@@ -143,13 +136,14 @@ html.lenis,html.lenis body{height:auto}
 .fmedia{position:relative;aspect-ratio:9/16;width:min(100%,calc(78svh * 9 / 16));margin-inline:auto;border-radius:8px;overflow:hidden;background:var(--tile);border:1px solid rgba(235,232,225,.12)}
 .fm{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .3s ease-out,visibility 0s .3s}
 .fm.on{opacity:1;visibility:visible;z-index:1;transition:opacity .3s ease-out,visibility 0s}
-.fm .media{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(90deg,rgba(235,232,225,.05) 0 1px,transparent 1px 48px)}
-.fm .media svg{width:84%;height:46%}
 .fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 /* vertical shorts: whole frame visible, poster shown before playing */
 .fm.vert{background:#0F0F0E}
 .fm.vert video{object-fit:contain;opacity:1}
 .fm .ytthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* landscape videos: the panel turns 16:9 while one is showing */
+.fm.wide{background:#0F0F0E}
+.fmedia:has(.fm.wide.on){aspect-ratio:16/9;width:100%}
 /* project player: the video glides to the centre over a blurred page */
 .lb{position:fixed;inset:0;z-index:200;visibility:hidden}
 .lb.shown{visibility:visible}
@@ -162,14 +156,9 @@ html.lenis,html.lenis body{height:auto}
 .lb-x:hover{background:var(--orange);color:#0F0F0E}
 html.lb-lock{overflow:hidden}
 .fm.lb-out .play,.fm.lb-out .meta,.fm.lb-out .ytthumb{opacity:0}
-.fm .ytframe{position:absolute;z-index:3;top:0;bottom:0;left:50%;translate:-50% 0;height:100%;aspect-ratio:9/16;max-width:100%;border:0}
-.fm.playing:has(.ytframe) .play,.fm.playing:has(.ytframe) .meta{display:none}
-.fm.playing video{opacity:1}
-.fm::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 30%);pointer-events:none}
+.fm::after{content:"";position:absolute;inset:0;background:var(--vignette);pointer-events:none}
 .fm .meta{position:absolute;top:16px;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:center}
 .fm .play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%)}
-.fm.playing .play{opacity:0}
-.fm.playing:hover .play,.fm.playing .play:focus-visible{opacity:1}
 .flist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fi{position:relative;padding-left:32px}
 /* every project keeps its 5px grey square; when it opens, a 1px line comes out from under the square
@@ -185,16 +174,14 @@ html.lb-lock{overflow:hidden}
 .fi.on[data-k="b"] .bar::after{animation-name:fill2}
 .feature.paused .fi.on .bar::after{animation-play-state:paused}
 .feature.manual .fi.on .bar::after{animation:none;height:100%}
-/* driven by the mouse wheel: each step fills the bar quickly and stays */
 /* driven by the mouse wheel: the bar follows how far you have scrolled (several notches per project) */
 .feature.wheel .fi.on .bar::after,.feature.wheel.paused .fi.on .bar::after,.feature.wheel .fi.on[data-k] .bar::after{animation:none;height:calc(var(--p,0) * 100%);transition:height .3s var(--ease-out)}
 @keyframes fill{to{height:100%}}
 @keyframes fill2{to{height:100%}}
-.fh{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font:500 clamp(18px,1.6vw,22px)/1.3 var(--sans);color:var(--paper-7);transition:color .3s}
+.fh{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font:700 clamp(18px,1.6vw,22px)/1.3 var(--sans);color:var(--ink-7);transition:color .3s}
 .fh:hover,.fi.on .fh{color:var(--ink)}
-.fh{color:var(--ink-7)}
 .flist .desc,.flist .vmsg{color:var(--ink-7)}
-.flist .desc b{color:var(--ink)}
+.flist .desc b{color:var(--ink);font-weight:500}
 .fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-out)}
 .fi.on .fb{grid-template-rows:1fr}
 .fb>div{overflow:hidden}
@@ -204,11 +191,8 @@ html.lb-lock{overflow:hidden}
 .fb .fplay{margin-bottom:8px}
 .fb .vmsg{min-height:1.4em;margin-bottom:8px}
 
-.desc{font-size:14px;color:var(--paper-7)}
-.desc b{color:var(--paper);font-weight:500}
-.pair{margin-top:20px}
 .panel{background:var(--tile);border:1px solid rgba(235,232,225,.12);border-radius:8px;padding:24px;display:flex;flex-direction:column}
-.panel h3{font:500 17px var(--sans);margin:4px 0 0}
+.panel h3{font:700 17px var(--sans);margin:4px 0 0}
 .pair{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
 .embed{flex:1;margin-top:16px;min-height:120px;border:1px dashed var(--tile-3);border-radius:4px;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:12px}
 
@@ -229,16 +213,19 @@ html.lb-lock{overflow:hidden}
 .about-idx b{font:500 clamp(14px,1.1vw,16px)/1 var(--display);letter-spacing:0;color:var(--orange)}
 .about .tile{background:linear-gradient(90deg,rgba(27,26,24,.93) 0%,rgba(27,26,24,.86) 45%,rgba(27,26,24,.7) 100%),url(img/estudio.jpg) center var(--by,46%)/var(--bz,cover) no-repeat,var(--tile);border-radius:8px;padding:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:20px 56px;align-items:start}
 .about .tile>div{grid-column:2;grid-row:1 / span 2;align-self:center;border-left:1px solid rgba(235,232,225,.12);padding-left:40px}
-.about .tile h2{font-size:clamp(34px,4.2vw,56px)}
-.about .tile p.body{max-width:58ch;line-height:1.7}
-.about p.body{color:var(--paper-7);font-size:18px;max-width:48ch}
-.gear{display:flex;flex-wrap:wrap;gap:6px}
-.gear li{background:var(--tile-3);border-radius:3px;padding:6px 10px;font-size:13px}
+/* name with the VRN Audio logo beside it; transparent background */
+.who-h{display:flex;align-items:center;gap:.3em}
+.who-h>span{white-space:nowrap}
+/* name + logo always fit on one line: shrink with the space available */
+.about .tile h2.who-h{font-size:min(clamp(34px,4.2vw,56px),calc((100vw - 90px) / 12.9))}
+@media (min-width:901px){.who-h{translate:0 -14px}.about .tile h2.who-h{font-size:min(clamp(34px,4.2vw,56px),calc((100vw - 650px) / 12.9))}}
+.who-h .vrn{flex:none;width:1.875em;height:1.875em;margin:-.2em 0 -.2em .1em}
+.about p.body{color:var(--paper-7);font-size:18px;max-width:58ch;line-height:1.7}
 .logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
 .logos li{display:flex;align-items:center}
 .logos img{display:block;height:28px;width:auto;filter:brightness(0) invert(1);opacity:.72;transition:opacity .3s}
 .logos li:hover img{opacity:1}
-.logos .pt img{height:28px}.logos .rp img{height:30px}.logos .fl img{height:31px}.logos .iz img{height:38px}.logos .ua img{height:40px}
+.logos .rp img{height:30px}.logos .fl img{height:31px}.logos .iz img{height:38px}.logos .ua img{height:40px}
 /* EastWest is a red disc with white letters: show it as a white disc with the letters cut out */
 .logos .ew img{height:32px;filter:grayscale(1) contrast(10) invert(1)}
 
@@ -253,7 +240,9 @@ footer{margin-top:auto;background:var(--orange);color:#0F0F0E}
 .s3>.grid{flex:none;border-top:0}
 /* audio samples: before/after + tracks */
 .s4{padding:96px 0;border-top:1px solid var(--ink-2)}
-.s4 .pair{margin:0;align-items:stretch}
+.s4 .pair{align-items:stretch}
+/* tracks panel: texts hidden for now (kept in the page, so the box keeps its size) */
+.s4 .panel [data-i18n="samplesKick"],.s4 .panel [data-i18n="samplesTitle"],.s4 .panel .embed{visibility:hidden}
 
 /* on desktop every section is exactly one screen tall (below the 64px menu) */
 @media (min-width:901px){
@@ -264,25 +253,22 @@ footer{margin-top:auto;background:var(--orange);color:#0F0F0E}
   .s3>.wrap{justify-content:flex-start;padding-bottom:40px}
   .s3 .about{flex:1;min-height:0}
   .s3 .about .tile{align-content:center}
-  /* the portfolio is one screen tall; only on very short screens it grows rather than hide a project */
   /* the portfolio pins to the screen while the page keeps scrolling; the extra height is the scroll
      distance used to move through the projects (one screen-ish per project) */
   .s2{display:block;padding:0;min-height:0;height:calc((100vh - 64px) + var(--n,3) * 120vh);height:calc((100svh - 64px) + var(--n,3) * 120svh)}
   .s2 .pin{position:sticky;top:var(--hdr,64px);min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:32px 0;display:grid}
   .s2 .pin>.wrap{width:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px}
-  /* the video panel grows to fill the free height; the two panels below sit at the bottom */
-  .s2 .pin{padding-bottom:32px}
+  /* the video panel grows to fill the free height */
   .s2 .feature{align-items:stretch}
   .s2 .flist{align-self:center}
   /* the cell fills the free height; the visible 9:16 box is the figure, as tall as the cell allows */
   .s2 .fmedia{aspect-ratio:auto;width:100%;height:100%;min-height:300px;margin:0;container-type:size;background:none;border:0;border-radius:0;overflow:visible}
   .s2 .fm{left:50%;right:auto;translate:-50% 0;width:min(100cqw,calc(100cqh * 9 / 16));background:var(--tile);border:1px solid rgba(235,232,225,.12);border-radius:8px;overflow:hidden}
+  .s2 .fmedia:has(.fm.wide.on){aspect-ratio:auto}
+  .s2 .fm.wide{top:50%;bottom:auto;translate:-50% -50%;width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9}
   .s2 .fh{padding:8px 0}
   .s2 .fb .desc{margin:2px 0 12px}
   .s2 .about-idx{margin:0}
-  .s2 .feature{align-items:stretch}
-  .s2 .fmedia{aspect-ratio:auto;height:100%}
-  .s2 .flist{align-self:center}
 }
 footer .sm{color:#2A0D05}
 footer .kick{color:#0F0F0E}
@@ -311,17 +297,12 @@ footer .row{display:flex;gap:8px}
   --glass:rgba(27,26,24,.72); --glass-strong:rgba(27,26,24,.82);
   --hair:1px solid rgba(235,232,225,.12); --hair-strong:1px solid rgba(235,232,225,.16);
 }
-/* 1) vignettes: hero video, portfolio video panel, both waveform strips (sideways: their edges fade out) */
-.stage::after{background:var(--vignette),linear-gradient(90deg,rgba(15,15,14,.55),rgba(15,15,14,0) 55%)}
-.fm::after{background:var(--vignette)}
+/* 1) vignettes: hero video and portfolio panel (in their own rules), both waveform strips (sideways: their edges fade out) */
 .grid::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(15,15,14,.85),rgba(15,15,14,0) 120px),
              linear-gradient(270deg,rgba(15,15,14,.85),rgba(15,15,14,0) 120px)}
 .grid .read{z-index:1}
-/* 2) floating glass pieces */
-/* timecode and LUFS readouts: solid black frame (#0F0F0E) */
-.read{background:#0F0F0E;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #0F0F0E;border-radius:4px}
-.vctrl{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px}
+/* 2) floating glass pieces (the video pause button has the same glass, in its own rule) */
 .fm .tag,.fm .meta .num{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px;padding:4px 10px}
 /* 3) flat tiles with a hairline edge */
 .fmedia,.panel,.about .tile{box-shadow:none;border:var(--hair)}
@@ -336,12 +317,9 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92  0 0 0 0 .91  0 0 0 0 .88  0 0 0 1.2 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size:240px 240px;opacity:.05;mix-blend-mode:screen}
 
-/* all titles bold: project names in the list and the panel titles too */
-.fh,.panel h3{font-weight:700}
-
 @media (max-width:900px){
   .links{display:none}
-  .about,.sh,.pair,.feature{grid-template-columns:1fr}
+  .about,.pair,.feature{grid-template-columns:1fr}
   /* mobile: the open project's bar is simply full orange (no progress fill) */
   .fi.on .bar::after,.fi.on[data-k] .bar::after{animation:none;height:100%}
   .about .tile{padding:32px;grid-template-columns:1fr;gap:20px}
@@ -353,7 +331,8 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   .wrap{padding:0 16px}
   .stage .tag-l{display:none}
   .top .wrap{padding:0 16px;gap:10px}
-  .brand{font-size:17px;gap:8px;min-width:0;white-space:nowrap}
+  .brand{font-size:14.5px;gap:6px;min-width:0;white-space:nowrap}
+  .brand .blogo{width:34px;height:34px;margin:-6px -5px -6px -7px}
   .right{gap:6px;flex:none}
   .top .btn.on{padding:0 12px;font-size:13px}
   .lang-btn{min-width:38px;padding:0 8px}
@@ -374,7 +353,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span>Tomás Vanderhoeven</a>
+    <a class="brand" href="#inicio"><img class="blogo" src="img/logo-vrn-color.png" alt="" width="256" height="256">Tomás Vanderhoeven</a>
     <nav class="links" aria-label="Principal" data-i18n-aria="navMain">
       <a href="#muestras">Portfolio</a><a href="#audio">Audio</a><a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a>
     </nav>
@@ -397,8 +376,10 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
         <source src="video/reel.mp4" type="video/mp4">
       </video>
       <div class="copy">
+        <span class="hlogo" role="img" aria-label="VRN Audio"><i class="ring"></i><i class="bars"></i></span>
         <p class="kick" data-i18n="heroKick">Postproducción de audio · Publicidad, podcast y branded content</p>
-        <h1 id="h1" class="disp"><span data-i18n="h1a">Post-Producción.</span><span data-i18n="h1b">Diseño de sonido.</span><span data-i18n="h1c">Mezcla y mastering.</span></h1>      </div>
+        <h1 id="h1" class="disp"><span data-i18n="h1a">Post-Producción.</span><span data-i18n="h1b">Diseño de sonido.</span><span data-i18n="h1c">Mezcla y mastering.</span></h1>
+      </div>
       <span class="sm tag-l">Reel 2026, 58 s</span>
       <button class="icon-btn vctrl" type="button" id="vctrl" aria-label="Pausar video de fondo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="vctrlIco"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
     </div>
@@ -412,7 +393,6 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   </section>
 
 
-  <!-- samples -->
   <!-- section 2: portfolio -->
   <section class="sec s2" id="muestras" aria-labelledby="h-m">
     <div class="pin">
@@ -420,31 +400,45 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
       <h2 class="idx about-idx" id="h-m"><b>01</b>Portfolio</h2>
       <div class="feature">
         <div class="fmedia">
-          <figure class="fm on vert" data-i="0" data-yt="ci78DjVvHB4">
-            <img class="ytthumb" src="https://i.ytimg.com/vi/ci78DjVvHB4/hqdefault.jpg" alt="" loading="lazy">
-            <figcaption class="meta"><span class="tag">Short</span></figcaption>
-            <button class="play" type="button" aria-label="Reproducir Remake: diseño de sonido y música" data-i18n-aria="playPirates"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <figure class="fm on wide" data-i="0" data-yt="8FlQAJ8iHr0">
+            <img class="ytthumb" src="video/elder.jpg" alt="" loading="lazy">
+            <figcaption class="meta"><span class="tag">Video</span></figcaption>
+            <button class="play" type="button" aria-label="Reproducir Diseño de sonido y musicalización" data-i18n-aria="playElder"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           </figure>
           <figure class="fm vert" data-i="1">
+            <video muted playsinline preload="none" poster="video/pirates.jpg" data-src="video/pirates.mp4"></video>
+            <figcaption class="meta"><span class="tag">Short</span><span class="num sm">0:25</span></figcaption>
+            <button class="play" type="button" aria-label="Reproducir Diseño de sonido y música" data-i18n-aria="playPirates" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </figure>
+          <figure class="fm vert" data-i="2">
             <video muted playsinline preload="none" poster="video/hellboy.jpg" data-src="video/hellboy.mp4"></video>
-            <figcaption class="meta"><span class="tag">Short</span><span class="num sm">0:43</span></figcaption>
-            <button class="play" type="button" aria-label="Reproducir Remake: diseño de sonido" data-i18n-aria="playHellboy" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <figcaption class="meta"><span class="tag">Short</span><span class="num sm">0:47</span></figcaption>
+            <button class="play" type="button" aria-label="Reproducir Diseño de sonido" data-i18n-aria="playHellboy" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F0F0E" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           </figure>
         </div>
         <ol class="flist">
           <li class="fi on" data-i="0">
             <span class="bar" aria-hidden="true"></span>
-            <h3><button class="fh" type="button" aria-expanded="true" aria-controls="fb0" id="fh0" data-i18n="pirTitle">Remake: diseño de sonido y música</button></h3>
+            <h3><button class="fh" type="button" aria-expanded="true" aria-controls="fb0" id="fh0" data-i18n="elTitle">Diseño de sonido y musicalización</button></h3>
             <div class="fb" id="fb0" role="region" aria-labelledby="fh0"><div>
-              <p class="desc" data-i18n="pirDesc"><b>Remake personal</b> de <i>The Pirates! Band of Misfits</i>. Diseño de sonido, Foley, Mezcla y Masterización.</p>
+              <p class="desc" data-i18n="elDesc"><b>Remake</b> de diseño de sonido y composición orquestal del tráiler <i>The Elder Scrolls Online: High Isle</i>.</p>
               <button class="btn ghost fplay" type="button" data-i18n="watch">Ver el proyecto</button>
               <p class="sm vmsg" aria-live="polite"></p>
             </div></div>
           </li>
           <li class="fi" data-i="1">
             <span class="bar" aria-hidden="true"></span>
-            <h3><button class="fh" type="button" aria-expanded="false" aria-controls="fb1" id="fh1" data-i18n="hbTitle">Remake: diseño de sonido</button></h3>
+            <h3><button class="fh" type="button" aria-expanded="false" aria-controls="fb1" id="fh1" data-i18n="pirTitle">Diseño de sonido y música</button></h3>
             <div class="fb" id="fb1" role="region" aria-labelledby="fh1"><div>
+              <p class="desc" data-i18n="pirDesc"><b>Remake personal</b> de <i>The Pirates! Band of Misfits</i>. Diseño de sonido, Foley, Mezcla y Masterización.</p>
+              <button class="btn ghost fplay" type="button" data-i18n="watch">Ver el proyecto</button>
+              <p class="sm vmsg" aria-live="polite"></p>
+            </div></div>
+          </li>
+          <li class="fi" data-i="2">
+            <span class="bar" aria-hidden="true"></span>
+            <h3><button class="fh" type="button" aria-expanded="false" aria-controls="fb2" id="fh2" data-i18n="hbTitle">Diseño de sonido</button></h3>
+            <div class="fb" id="fb2" role="region" aria-labelledby="fh2"><div>
               <p class="desc" data-i18n="hbDesc"><b>Remake personal</b> de <i>Hellboy</i>. Diseño de sonido, SFX, Foley, Mezcla y Mastering.</p>
               <button class="btn ghost fplay" type="button" data-i18n="watch">Ver el proyecto</button>
               <p class="sm vmsg" aria-live="polite"></p>
@@ -476,10 +470,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
       <p class="idx about-idx"><b>02</b><span data-i18n="navAbout">Sobre mí</span></p>
       <div class="about">
         <div class="tile">
-          <h2 id="h-a" class="disp" data-i18n="aboutH">Tomás Vanderhoeven.</h2>
+          <h2 id="h-a" class="disp who-h"><span data-i18n="aboutH">Tomás Vanderhoeven</span><img class="vrn" src="img/logo-vrn.png" alt="VRN Audio" width="295" height="295"></h2>
           <p class="body" data-i18n="aboutBody">Técnico en sonido graduado de Escuela Tecson, especialización en postproducción de audio para publicidad, podcast y branded content. Sound design, foley, ADR, edición y restauración de diálogos, mezcla y masterización a los estándares de cada plataforma (LUFS).</p>
-          <div><ul class="logos"><li class="pt"><img src="img/logos/pro-tools.svg" alt="Pro Tools" title="Pro Tools" loading="lazy"></li><li class="rp"><img src="img/logos/reaper.svg" alt="REAPER" title="REAPER" loading="lazy"></li><li class="fl"><img src="img/logos/fl-studio.svg" alt="FL Studio" title="FL Studio" loading="lazy"></li><li class="iz"><img src="img/logos/izotope.svg" alt="iZotope RX" title="iZotope RX" loading="lazy"></li><li class="ua"><img src="img/logos/universal-audio.svg" alt="Universal Audio" title="Universal Audio" loading="lazy"></li><li class="ew"><img src="img/logos/eastwest.png" alt="EastWest" title="EastWest" loading="lazy"></li></ul></div>
-        </div>      </div>
+          <div><ul class="logos"><li class="pt"><img src="img/logos/pro-tools.svg" width="150" height="150" alt="Pro Tools" title="Pro Tools" loading="lazy"></li><li class="rp"><img src="img/logos/reaper.svg" width="150" height="150" alt="REAPER" title="REAPER" loading="lazy"></li><li class="fl"><img src="img/logos/fl-studio.svg" width="150" height="150" alt="FL Studio" title="FL Studio" loading="lazy"></li><li class="iz"><img src="img/logos/izotope.svg" width="1714" height="638" alt="iZotope RX" title="iZotope RX" loading="lazy"></li><li class="ua"><img src="img/logos/universal-audio.svg" width="92" height="66" alt="Universal Audio" title="Universal Audio" loading="lazy"></li><li class="ew"><img src="img/logos/eastwest.png" width="128" height="128" alt="EastWest" title="EastWest" loading="lazy"></li></ul></div>
+        </div>
+      </div>
     </div>
 
 <footer id="contacto" aria-labelledby="h-c">
@@ -515,16 +510,16 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     navMain: 'Main', navAbout: 'About me', contactBtn: 'Contact', langShort: 'ES', langBtn: 'Ver la página en español',
     heroKick: 'Audio post-production · Advertising, podcasts &amp; branded content',
     h1a: 'Post-Production.', h1b: 'Sound Design.', h1c: 'Mix &amp; Mastering.',
-    playPirates: 'Play Remake: sound design and music', playHellboy: 'Play Remake: sound design',
-    pirTitle: 'Remake: sound design and music', hbTitle: 'Remake: sound design',
+    playElder: 'Play Sound design and music', playPirates: 'Play Sound design and music', playHellboy: 'Play Sound design',
+    elTitle: 'Sound design and music', elDesc: '<b>Remake</b> of the sound design and orchestral score of the <i>The Elder Scrolls Online: High Isle</i> trailer.',
+    pirTitle: 'Sound design and music', hbTitle: 'Sound design',
     pirDesc: '<b>Personal remake</b> of <i>The Pirates! Band of Misfits</i>. Sound Design, Foley, Mixing and Mastering.',
     hbDesc: '<b>Personal remake</b> of <i>Hellboy</i>. Sound Design, SFX, Foley, Mixing and Mastering.',
     watch: 'Watch the project',
     abTitle: 'Sound Editing', before: 'Before', after: 'After', abHint: 'Tap Before or After to listen.',
     samplesKick: 'Selected samples', samplesTitle: 'Featured tracks', embed: '[Your SoundCloud player or similar]',
-    aboutH: 'Tomás Vanderhoeven.',
+    aboutH: 'Tomás Vanderhoeven',
     aboutBody: 'Audio engineer graduated from Tecson School, specialized in audio post-production for advertising, podcasts and branded content. Sound design, Foley, ADR, dialogue editing and restoration, mixing and mastering to each platform’s loudness standards (LUFS).',
-    gear: 'Gear &amp; tools',
     footWho: 'Tomás Vanderhoeven, audio post-production',
     footSub: 'Sound design, dialogue editing, mixing and mastering. © 2026',
     contactH: 'Contact:', mailAria: 'Email: vander.tomas.22@gmail.com'
@@ -701,6 +696,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
     const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const targets = [...stage.querySelectorAll('.copy .kick, .stage h1 span')];
+    const hl = stage.querySelector('.hlogo'), hs = stage.querySelectorAll('h1 span');
     targets.forEach(el => { el._pick = 0; });
     const cv = document.createElement('canvas'); cv.width = 192; cv.height = 108;
     const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -756,6 +752,12 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
           el.style.setProperty('--tsh', PALETTE[best].sh);
         }
       });
+      // the logo beside the title follows it: ring + letters take line 1's colour, the bars line 2's
+      if (hl && hs.length > 1) {
+        hl.style.setProperty('--ring', hs[0].style.getPropertyValue('--tc'));
+        hl.style.setProperty('--bars', hs[1].style.getPropertyValue('--tc'));
+        hl.style.setProperty('--lsh', hs[0].style.getPropertyValue('--tsh'));
+      }
     };
     setInterval(sample, 300);
   }
@@ -772,21 +774,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     tcs.forEach(el => { el.textContent = txt; });
   }, 40);
 
-
-
   /* ---------- portfolio showcase ---------- */
   const feat = document.querySelector('.feature');
   const figsEl = [...feat.querySelectorAll('.fm')], itemsEl = [...feat.querySelectorAll('.fi')];
   let curP = 0;
-  const PLAYI = '<path d="M8 5v14l11-7z"/>', PAUSEI = '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>';
-  function stopVideos() {
-    figsEl.forEach(f => {
-      const fv = f.querySelector('video'); if (fv) fv.pause(); f.classList.remove('playing');
-      f.querySelectorAll('iframe').forEach(i => i.remove());
-      f.querySelector('.play svg').innerHTML = PLAYI;
-    });
-    feat.classList.remove('paused-video');
-  }
+  const stopVideos = () => figsEl.forEach(f => { const fv = f.querySelector('video'); if (fv) fv.pause(); });
   function setProject(i, user) {
     if (!itemsEl.length) return;                      // empty carousel: nothing to switch
     curP = (i + itemsEl.length) % itemsEl.length;
@@ -838,7 +830,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: rm ? 0 : 1 }); else window.scrollTo({ top: y, behavior: rm ? 'auto' : 'smooth' });
   }
   syncPortfolio();
-  const pause = on => feat.classList.toggle('paused', on || feat.matches(':hover') || feat.contains(document.activeElement) || figsEl.some(f => f.classList.contains('playing')));
+  const pause = on => feat.classList.toggle('paused', on || feat.matches(':hover') || feat.contains(document.activeElement));
   feat.addEventListener('pointerenter', () => pause(true));
   feat.addEventListener('pointerleave', () => pause(false));
   feat.addEventListener('focusin', () => pause(true));
@@ -846,7 +838,6 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   if (rm) feat.classList.add('manual');
   itemsEl.forEach((li, k) => li.querySelector('.fh').addEventListener('click', () => { if (wide.matches) scrollToProject(k); else setProject(k, true); }));
 
-  // play the current project's video inside the big panel
   // Playing a project: the video glides from the carousel to the middle of the screen, the page blurs
   // behind it, and it plays there. Closing (X, Esc, click outside, or the end of the video) glides it back.
   const lb = document.createElement('div');
@@ -858,8 +849,10 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   langHooks.push(() => { lbX.setAttribute('aria-label', t('close')); lbBox.setAttribute('aria-label', t('dialog')); });
   const EASE = 'cubic-bezier(.22,1,.36,1)', DUR = rm ? 0 : 700;
   let lbFig = null, lbVid = null, busy = false;
-  const lbTarget = () => {
-    const h = Math.min(innerHeight * 0.88, innerWidth * 0.92 * 16 / 9), w = h * 9 / 16;
+  // landscape videos open 16:9, the shorts 9:16; at most 92% of the width and 88% of the height
+  const lbTarget = (f = lbFig) => {
+    const ar = f && f.classList.contains('wide') ? 16 / 9 : 9 / 16;
+    const h = Math.min(innerHeight * 0.88, innerWidth * 0.92 / ar), w = h * ar;
     return { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
   };
   const place = r => Object.assign(lbBox.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
@@ -872,7 +865,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   function openLB(f) {
     if (busy || lbFig) return;
     busy = true; lbFig = f;
-    const from = f.getBoundingClientRect(), to = lbTarget(), msg = itemsEl[curP].querySelector('.vmsg');
+    const from = f.getBoundingClientRect(), to = lbTarget(f), msg = itemsEl[curP].querySelector('.vmsg');
     lbBox.innerHTML = '';
     const v = f.querySelector('video');
     if (v) { lbVid = v; if (!v.src) v.src = v.dataset.src; lbBox.appendChild(v); }
@@ -902,12 +895,12 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   function closeLB() {
     if (busy || !lbFig) return;
     busy = true;
-    const f = lbFig, to = f.getBoundingClientRect(), from = lbTarget();
+    const f = lbFig, to = f.getBoundingClientRect(), from = lbTarget(f);
     if (lbVid) { lbVid.pause(); lbVid.controls = false; }
     lbBox.querySelectorAll('iframe').forEach(i => i.remove());       // the cover stays under it for the trip back
     lb.classList.remove('open');
     lbBox.animate([{ transform: 'none', borderRadius: '24px' }, { transform: flip(to, from), borderRadius: '8px' }], { duration: DUR, easing: EASE, fill: 'forwards' })
-      .finished.then(anim => {
+      .finished.then(() => {
         if (lbVid) {                                    // back into the carousel, showing its cover again
           lbVid.removeAttribute('src'); lbVid.load();
           f.insertBefore(lbVid, f.firstChild); lbVid = null;
@@ -936,12 +929,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     if (ifr) ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
   });
 
-  function playCurrent() {
-    const f = figsEl[curP];
-    // YouTube project whose owner blocks embedding: open it on YouTube in a new tab
-    if (f.dataset.href) { window.open(f.dataset.href, '_blank', 'noopener'); blip(880); return; }
-    openLB(f);
-  }
+  const playCurrent = () => openLB(figsEl[curP]);
   figsEl.forEach(f => {
     f.querySelector('.play').addEventListener('click', playCurrent);
     const fv = f.querySelector('video'); if (fv) fv.addEventListener('ended', closeLB);
@@ -1015,7 +1003,6 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
     });
     audio.addEventListener('ended', reset);
   });
-
 
   /* ---------- Questrade-style motion ---------- */
   if (!rm) {
