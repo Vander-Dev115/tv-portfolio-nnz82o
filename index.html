@@ -94,7 +94,8 @@ button{font:inherit;color:inherit}
   text-shadow:0 2px 30px var(--tsh,rgba(15,15,14,.5))}
 .stage .tag-l{position:absolute;left:24px;bottom:20px;z-index:1;color:var(--paper-7)}
 .vctrl{position:absolute;right:16px;bottom:10px;z-index:2;color:var(--paper);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:var(--hair);border-radius:999px}
-.stage:not(.has-video) .vctrl{display:none}
+/* reel name and pause/play button: hidden for now (kept in the page; delete this rule to show them again) */
+.stage .tag-l,.stage .vctrl{display:none}
 .hero h1 span{display:block}
 /* third line ("Mezcla y mastering.") a bit smaller than the rest */
 .hero h1 span[data-i18n="h1c"]{font-size:.86em;margin-top:.06em}
@@ -158,6 +159,9 @@ html.lb-lock{overflow:hidden}
 .fm.lb-out .play,.fm.lb-out .meta,.fm.lb-out .ytthumb{opacity:0}
 .fm::after{content:"";position:absolute;inset:0;background:var(--vignette);pointer-events:none}
 .fm .meta{position:absolute;top:16px;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+/* "Short" / "Video" labels: hidden for now; the running time stays on the right */
+.fm .meta .tag{display:none}
+.fm .meta .num{margin-left:auto}
 .fm .play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%)}
 .flist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fi{position:relative;padding-left:32px}
